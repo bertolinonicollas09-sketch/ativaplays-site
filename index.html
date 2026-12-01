@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AtivaPlays</title>
+<meta name="description" content="AtivaPlays: o player para assistir sua lista de canais, filmes e séries na TV, no celular e no computador.">
+<meta name="theme-color" content="#0B0B0D">
+<meta property="og:title" content="AtivaPlays">
+<meta property="og:description" content="Sua lista de canais, filmes e séries na TV, no celular e no PC.">
+<meta property="og:image" content="img/app-home.png">
+<link rel="icon" href="img/mascot.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: faixa escura com a TV ligada no topo; depois blocos largos que
+   alternam texto e telas reais do app, como um folheto de loja de TV. */
+:root {
+  --ground: #0B0B0D;      /* preto OLED da marca */
+  --panel: #141418;       /* superfícies */
+  --line: #26262D;        /* divisórias */
+  --ink: #F4F2EF;         /* texto principal */
+  --muted: #A3A1A8;       /* texto de apoio */
+  --hot: #F97316;         /* laranja AtivaPlays */
+  --hot-2: #EF4444;       /* vermelho do degradê */
+  --live: #22C55E;        /* "ao vivo" / tudo certo */
+  --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1rem/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+.wrap { width: 100%; max-width: 72rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); font-weight: 800; }
+h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+p { margin: 0; }
+.lead { color: var(--muted); font-size: 1.125rem; max-width: 40rem; }
+.eyebrow { font: 600 0.78rem/1 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--hot); }
+.grad { background: linear-gradient(90deg, var(--hot), var(--hot-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---------- topo ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--ground) 86%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 1.5rem; height: 4rem; }
+.brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; font: 800 1.35rem/1 var(--display); letter-spacing: -0.02em; }
+.brand img { width: 2rem; height: 2rem; }
+.brand b { color: var(--hot); font-weight: 800; }
+.nav nav { display: flex; gap: 1.5rem; margin-left: auto; }
+.nav nav a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 0.95rem; }
+.nav nav a:hover { color: var(--ink); }
+.nav .cta { padding: 0.55rem 1rem; }
+@media (max-width: 820px) { .nav nav { display: none; } .nav .cta { margin-left: auto; } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.85rem 1.35rem; border-radius: 999px; font: 600 1rem/1 var(--body); text-decoration: none; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; transition: transform .15s, border-color .15s; }
+.btn:hover { transform: translateY(-1px); border-color: var(--muted); }
+.btn.hot { background: linear-gradient(90deg, var(--hot), var(--hot-2)); border-color: transparent; color: #fff; box-shadow: 0 10px 30px -12px var(--hot); }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
+.btn svg { width: 1.1rem; height: 1.1rem; }
+
+/* ---------- abertura ---------- */
+.hero { position: relative; overflow: hidden; padding-block: 4.5rem 3rem; }
+.hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 70%; background: radial-gradient(60% 60% at 70% 30%, color-mix(in srgb, var(--hot) 28%, transparent), transparent 70%); pointer-events: none; }
+.hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 3rem; align-items: center; }
+.hero h1 { font-size: clamp(2.8rem, 7vw, 5.4rem); font-weight: 800; }
+.hero .lead { margin-top: 1.25rem; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.hero .chips { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 2rem; color: var(--muted); font-size: 0.9rem; }
+.hero .chips span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.hero .chips i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 25%, transparent); }
+@media (max-width: 900px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } }
+
+/* TV com a tela real do app */
+.tv { position: relative; }
+.tv .screen { border-radius: 0.9rem; padding: 0.55rem; background: linear-gradient(180deg, #2A2A30, #121215); box-shadow: 0 40px 80px -30px #000, 0 0 0 1px #34343B; }
+.tv .screen img { border-radius: 0.45rem; aspect-ratio: 16 / 9; width: 100%; object-fit: cover; }
+.tv .stand { width: 34%; height: 0.9rem; margin: 0 auto; background: linear-gradient(180deg, #1D1D22, #0E0E10); border-radius: 0 0 0.6rem 0.6rem; }
+.tv .glow { position: absolute; inset: 8% 6% 10%; background: linear-gradient(90deg, var(--hot), var(--hot-2)); filter: blur(60px); opacity: 0.22; z-index: -1; }
+
+/* ---------- aviso ---------- */
+.note { border-block: 1px solid var(--line); background: var(--panel); }
+.note .wrap { padding-block: 1.1rem; color: var(--muted); font-size: 0.92rem; display: flex; gap: 0.75rem; align-items: flex-start; }
+.note strong { color: var(--ink); }
+
+section.block { padding-block: 5.5rem; }
+.head { display: grid; gap: 0.9rem; margin-bottom: 2.75rem; }
+
+/* ---------- vantagens ---------- */
+.perks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 1.1rem; overflow: hidden; }
+.perk { background: var(--ground); padding: 1.75rem; display: grid; gap: 0.6rem; align-content: start; min-width: 0; }
+.perk .ico { width: 2.6rem; height: 2.6rem; border-radius: 0.7rem; display: grid; place-items: center; background: color-mix(in srgb, var(--hot) 16%, transparent); color: var(--hot); margin-bottom: 0.4rem; }
+.perk .ico svg { width: 1.35rem; height: 1.35rem; }
+.perk p { color: var(--muted); font-size: 0.95rem; }
+.q { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.4rem; }
+.q span { font: 600 0.72rem/1 var(--body); padding: 0.35rem 0.5rem; border-radius: 0.35rem; border: 1px solid var(--line); color: var(--muted); }
+.q span.on { border-color: var(--hot); color: var(--hot); }
+@media (max-width: 900px) { .perks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .perks { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- telas ---------- */
+.shots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; }
+.shot { display: grid; gap: 0.85rem; min-width: 0; }
+.shot img { border-radius: 0.8rem; border: 1px solid var(--line); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+.shot figcaption { color: var(--muted); font-size: 0.95rem; }
+.shot figcaption b { color: var(--ink); font-weight: 600; }
+figure { margin: 0; }
+@media (max-width: 760px) { .shots { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- baixar ---------- */
+.devices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.dev { border: 1px solid var(--line); border-radius: 1rem; padding: 1.5rem; display: grid; gap: 0.75rem; align-content: start; background: var(--panel); min-width: 0; }
+.dev .top { display: flex; align-items: center; gap: 0.75rem; }
+.dev .top svg { width: 1.6rem; height: 1.6rem; color: var(--hot); flex: none; }
+.dev p { color: var(--muted); font-size: 0.93rem; }
+.code { display: flex; align-items: center; gap: 0.5rem; border: 1px dashed var(--line); border-radius: 0.6rem; padding: 0.55rem 0.55rem 0.55rem 0.8rem; font: 600 0.98rem/1.2 ui-monospace, "Cascadia Code", Consolas, monospace; min-width: 0; }
+.code span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.code button { flex: none; border: 0; background: var(--line); color: var(--ink); font: 600 0.8rem/1 var(--body); padding: 0.5rem 0.7rem; border-radius: 0.4rem; cursor: pointer; }
+.dev .btn { justify-self: start; margin-top: 0.25rem; }
+.tag { justify-self: start; font: 600 0.72rem/1 var(--body); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35rem 0.55rem; border-radius: 0.35rem; background: color-mix(in srgb, var(--live) 15%, transparent); color: var(--live); }
+.tag.help { background: color-mix(in srgb, var(--hot) 15%, transparent); color: var(--hot); }
+@media (max-width: 900px) { .devices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .devices { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- como ativar ---------- */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; gap: 0.55rem; align-content: start; padding-top: 1.25rem; border-top: 2px solid var(--line); min-width: 0; }
+.steps li::before { content: counter(s); font: 800 2.6rem/1 var(--display); color: var(--hot); }
+.steps p { color: var(--muted); font-size: 0.95rem; }
+.mac { margin-top: 0.4rem; font: 600 0.85rem/1.5 ui-monospace, Consolas, monospace; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.55rem 0.7rem; }
+.mac small { display: block; color: var(--muted); font: 600 0.68rem/1.4 var(--body); letter-spacing: 0.1em; }
+@media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- revenda + suporte ---------- */
+.duo { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.25rem; }
+.card { border: 1px solid var(--line); border-radius: 1.1rem; padding: 2rem; display: grid; gap: 1rem; align-content: start; min-width: 0; }
+.card.warm { background: radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--hot) 22%, var(--panel)), var(--panel) 60%); }
+.card ul { margin: 0; padding-left: 1.1rem; color: var(--muted); display: grid; gap: 0.35rem; }
+.card .row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+.support { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; align-items: center; }
+.support img { width: 7.5rem; height: 7.5rem; border-radius: 0.7rem; background: #fff; padding: 0.4rem; }
+.phone { font: 800 1.5rem/1.2 var(--display); letter-spacing: -0.01em; }
+@media (max-width: 820px) { .duo { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 420px) { .support { grid-template-columns: minmax(0, 1fr); } }
+
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 2rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; color: var(--muted); font-size: 0.88rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-left: auto; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--ink); }
+
+.toast { position: fixed; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(150%); background: var(--ink); color: var(--ground); font-weight: 600; padding: 0.7rem 1.1rem; border-radius: 999px; transition: transform .25s; z-index: 20; }
+.toast.on { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="img/mascot.svg" alt=""><span>Ativa<b>Plays</b></span></a>
+    <nav aria-label="Seções">
+      <a href="#recursos">Recursos</a>
+      <a href="#baixar">Baixar</a>
+      <a href="#ativar">Como ativar</a>
+      <a href="#revenda">Seja revendedor</a>
+      <a href="#suporte">Suporte</a>
+    </nav>
+    <a class="btn hot cta" href="#baixar">Baixar agora</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Player de TV, filmes e séries</p>
+        <h1 style="margin-top:1rem">Sua lista na TV, <span class="grad">do jeito certo.</span></h1>
+        <p class="lead">O AtivaPlays organiza seus canais, filmes e séries numa tela bonita e rápida, feita para o controle remoto. Funciona na Smart TV, na TV Box, no celular e no computador.</p>
+        <div class="actions">
+          <a class="btn hot" href="#baixar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+            Baixar o app
+          </a>
+          <a class="btn" href="#ativar">Como ativar</a>
+        </div>
+        <div class="chips">
+          <span><i></i>Android TV e Google TV</span>
+          <span><i></i>Samsung e LG</span>
+          <span><i></i>Celular, tablet e PC</span>
+        </div>
+      </div>
+      <div class="tv" aria-label="Tela inicial do AtivaPlays numa TV">
+        <div class="glow"></div>
+        <div class="screen"><img src="img/app-home.png" alt="Tela inicial do AtivaPlays com destaque ao vivo e fileiras de canais" width="1920" height="1080"></div>
+        <div class="stand"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="note">
+    <div class="wrap">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:2px;color:var(--hot)"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.5"/></svg>
+      <p><strong>O AtivaPlays é um aplicativo reprodutor.</strong> Ele toca a lista que você já tem (Xtream ou M3U), cadastrada pelo seu revendedor. Use somente listas que você tem direito de assistir.</p>
+    </div>
+  </div>
+
+  <section class="block" id="recursos">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Recursos</p>
+        <h2>Feito para quem assiste no sofá</h2>
+        <p class="lead">Tudo pensado para o controle remoto: poucos cliques, letras grandes e a imagem começando rápido.</p>
+      </div>
+      <div class="perks">
+        <div class="perk">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg></div>
+          <h3>Leve e rápido</h3>
+          <p>Abre em segundos e navega sem travar, até em TV mais simples. As pastas carregam aos poucos, só quando você chega nelas.</p>
+        </div>
+        <div class="perk">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div>
+          <h3>Todas as telas</h3>
+          <p>Android TV, Google TV, Fire TV, TV Box, Samsung, LG, celular, tablet e Windows. O mesmo visual em todos.</p>
+        </div>
+        <div class="perk">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h6"/></svg></div>
+          <h3>Qualidade dentro do canal</h3>
+          <p>Canais repetidos viram um só. A qualidade você escolhe no próprio player, como no YouTube.</p>
+          <div class="q" aria-hidden="true"><span>SD</span><span>HD</span><span class="on">FHD</span><span>H265</span><span>4K</span></div>
+        </div>
+        <div class="perk">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+          <h3>Player completo</h3>
+          <p>Toca H265, 4K e TS. Barra de tempo com bolinha para pular, próximo episódio sozinho e continuar de onde parou.</p>
+        </div>
+        <div class="perk">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.6c2.2 0 3.9 1.3 4.7 3.9"/></svg></div>
+          <h3>Perfis e controle dos pais</h3>
+          <p>Um perfil para cada pessoa da casa, favoritos separados e conteúdo adulto escondido com PIN.</p>
+        </div>
+        <div class="perk">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg></div>
+          <h3>Suporte no WhatsApp</h3>
+          <p>Ativação, recarga e problemas: tudo num número só, com gente de verdade respondendo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="shots">
+        <figure class="shot">
+          <img src="img/app-live.png" alt="Central de canais do AtivaPlays com pastas, lista de canais e prévia" width="1920" height="1080" loading="lazy">
+          <figcaption><b>TV ao vivo.</b> Pastas à esquerda, canais no meio e a prévia tocando ao lado, sem sair da lista.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/app-movies.png" alt="Tela de filmes do AtivaPlays com destaque e fileiras" width="1920" height="1080" loading="lazy">
+          <figcaption><b>Filmes e séries.</b> Fileiras por categoria, botão Ver Todos e episódios separados por temporada.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="baixar" style="background:var(--panel);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Baixar</p>
+        <h2>Escolha o seu aparelho</h2>
+        <p class="lead">Instale, abra e anote os códigos que aparecem na tela. Depois é só ativar.</p>
+      </div>
+      <div class="devices">
+        <article class="dev">
+          <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg><h3>Android TV, Google TV e TV Box</h3></div>
+          <span class="tag">Download direto</span>
+          <p>TCL, Philips, Sony, Xiaomi Mi Box, TV Box e Fire TV. Instale o app <b>Downloader</b> na loja da TV e digite:</p>
+          <div class="code"><span id="c-tv">is.gd/ativaplays</span><button type="button" data-copy="c-tv">Copiar</button></div>
+        </article>
+        <article class="dev">
+          <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><h3>Celular e tablet Android</h3></div>
+          <span class="tag">Download direto</span>
+          <p>Baixe o arquivo e toque nele para instalar. Se o Android pedir, permita "instalar apps desconhecidos".</p>
+          <a class="btn hot" href="https://bertolinonicollas09-sketch.github.io/ativaplays-painel/tv.apk">Baixar para Android</a>
+        </article>
+        <article class="dev">
+          <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M2 20h20"/></svg><h3>Computador Windows</h3></div>
+          <span class="tag">Download direto</span>
+          <p>Baixe o .zip, extraia a pasta e abra o <b>ativaplays.exe</b>. Não precisa instalar.</p>
+          <a class="btn hot" href="https://bertolinonicollas09-sketch.github.io/ativaplays-painel/pc.zip">Baixar para Windows</a>
+        </article>
+        <article class="dev">
+          <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></svg><h3>Smart TV Samsung</h3></div>
+          <span class="tag help">Com o suporte</span>
+          <p>Modelos de 2018 em diante (Tizen). A instalação é feita junto com o nosso suporte, sem custo extra.</p>
+          <a class="btn" href="https://wa.me/5511985108317?text=Ol%C3%A1!%20Quero%20instalar%20o%20AtivaPlays%20na%20minha%20TV%20Samsung." target="_blank" rel="noopener">Pedir instalação</a>
+        </article>
+        <article class="dev">
+          <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></svg><h3>Smart TV LG</h3></div>
+          <span class="tag help">Com o suporte</span>
+          <p>TVs e monitores LG com webOS. A instalação é feita junto com o nosso suporte.</p>
+          <a class="btn" href="https://wa.me/5511985108317?text=Ol%C3%A1!%20Quero%20instalar%20o%20AtivaPlays%20na%20minha%20TV%20LG." target="_blank" rel="noopener">Pedir instalação</a>
+        </article>
+        <article class="dev">
+          <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M9 9h6v6H9z"/></svg><h3>Passo a passo completo</h3></div>
+          <span class="tag">Guia</span>
+          <p>Fotos e explicação de cada aparelho, do zero até a primeira imagem na tela.</p>
+          <a class="btn" href="https://bertolinonicollas09-sketch.github.io/ativaplays-painel/instalar/">Abrir o guia</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="ativar">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Como ativar</p>
+        <h2>Da instalação ao primeiro canal</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Instale</h3>
+          <p>Baixe o AtivaPlays para o seu aparelho, na seção acima.</p>
+        </li>
+        <li>
+          <h3>Anote os códigos</h3>
+          <p>Ao abrir, o app mostra o MAC e a chave do aparelho.</p>
+          <div class="mac" aria-label="Exemplo de códigos"><small>MAC ADDRESS (exemplo)</small>A4:5E:60:C8:1F:2B<small style="margin-top:.35rem">DEVICE KEY (exemplo)</small>7F3A-9C21-B4E8</div>
+        </li>
+        <li>
+          <h3>Envie ao revendedor</h3>
+          <p>Mande uma foto da tela pelo WhatsApp. Ele ativa o plano e cadastra a sua lista.</p>
+        </li>
+        <li>
+          <h3>Assista</h3>
+          <p>Aperte "Já ativei, continuar". Os canais, filmes e séries aparecem na hora.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap duo">
+      <div class="card warm" id="revenda">
+        <p class="eyebrow">Seja revendedor</p>
+        <h2 style="font-size:clamp(1.7rem,3.4vw,2.4rem)">Venda ativações com o seu próprio painel</h2>
+        <ul>
+          <li>Ative clientes por 1, 3, 6 ou 12 meses.</li>
+          <li>Cadastre a lista do cliente, com DNS reserva.</li>
+          <li>Teste grátis antes de cobrar.</li>
+          <li>Painel que funciona no celular.</li>
+        </ul>
+        <div class="row">
+          <a class="btn hot" href="https://wa.me/5511985108317?text=Ol%C3%A1!%20Quero%20ser%20revendedor%20AtivaPlays." target="_blank" rel="noopener">Quero revender</a>
+          <a class="btn" href="https://bertolinonicollas09-sketch.github.io/ativaplays-painel/">Entrar no painel</a>
+        </div>
+      </div>
+      <div class="card" id="suporte">
+        <p class="eyebrow">Suporte</p>
+        <div class="support">
+          <img src="img/qr-whatsapp.png" alt="QR Code do WhatsApp do suporte AtivaPlays" width="120" height="120">
+          <div>
+            <p class="phone">+55 11 98510-8317</p>
+            <p style="color:var(--muted);margin-top:.35rem">WhatsApp para ativação, recarga de créditos e qualquer problema no app.</p>
+          </div>
+        </div>
+        <div class="row">
+          <a class="btn hot" href="https://wa.me/5511985108317" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+          <button class="btn" type="button" data-copy-text="+55 11 98510-8317">Copiar número</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#inicio" style="font-size:1.1rem"><img src="img/mascot.svg" alt="" style="width:1.6rem;height:1.6rem"><span>Ativa<b>Plays</b></span></a>
+    <span>Reprodutor de listas para TV, celular e PC.</span>
+    <nav aria-label="Rodapé">
+      <a href="#baixar">Baixar</a>
+      <a href="#ativar">Como ativar</a>
+      <a href="https://bertolinonicollas09-sketch.github.io/ativaplays-painel/">Painel</a>
+      <a href="https://wa.me/5511985108317" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var toast = document.getElementById('toast'), t = 0;
+  function say(msg) {
+    toast.textContent = msg; toast.classList.add('on');
+    clearTimeout(t); t = setTimeout(function () { toast.classList.remove('on'); }, 1800);
+  }
+  function copy(text, el) {
+    var done = function () { say('Copiado: ' + text); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(el); });
+    } else { select(el); }
+  }
+  function select(el) {
+    if (!el) { return; }
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    say('Selecionado. Agora é só copiar.');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-copy],[data-copy-text]');
+    if (!b) { return; }
+    if (b.dataset.copy) { var el = document.getElementById(b.dataset.copy); copy(el.textContent.trim(), el); }
+    else { copy(b.dataset.copyText, null); }
+  });
+})();
+</script>
+</body>
+</html>
