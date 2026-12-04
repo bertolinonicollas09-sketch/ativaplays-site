@@ -5,158 +5,248 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AtivaPlays</title>
 <meta name="description" content="AtivaPlays: o player para assistir sua lista de canais, filmes e séries na TV, no celular e no computador.">
-<meta name="theme-color" content="#0B0B0D">
+<meta name="theme-color" content="#0B0C10">
 <meta property="og:title" content="AtivaPlays">
 <meta property="og:description" content="Sua lista de canais, filmes e séries na TV, no celular e no PC.">
 <meta property="og:image" content="img/app-home.jpg">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<script>/* tema (claro/escuro) antes de desenhar, para a tela não piscar */
+(function(){var d=document.documentElement,v='dark';try{v=localStorage.getItem('ativa.theme');if(v!=='light'&&v!=='dark'){v=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}}catch(e){v='dark';}d.setAttribute('data-theme',v);d.className+=' js';})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout: faixa escura com a TV ligada no topo; depois blocos largos que
-   alternam texto e telas reais do app, como um folheto de loja de TV. */
+/* Layout: abertura centralizada com a TV grande ligada; depois blocos que
+   alternam texto e telas reais do app, como um folheto de loja de TV.
+   Dois temas (escuro e claro): as cores moram todas nas variáveis abaixo. */
 :root {
-  --ground: #0B0B0D;      /* preto OLED da marca */
-  --panel: #141418;       /* superfícies */
-  --line: #26262D;        /* divisórias */
-  --ink: #F4F2EF;         /* texto principal */
-  --muted: #A3A1A8;       /* texto de apoio */
-  --hot: #F97316;         /* laranja AtivaPlays */
-  --hot-2: #EF4444;       /* vermelho do degradê */
-  --live: #22C55E;        /* "ao vivo" / tudo certo */
+  --ground: #0B0C10;      /* fundo */
+  --band: #0F1116;        /* faixa alternada */
+  --panel: #14171D;       /* cartões */
+  --panel-2: #1A1E26;
+  --line: rgba(255,255,255,.09);
+  --line-2: rgba(255,255,255,.18);
+  --ink: #F2F4F8;         /* texto principal */
+  --muted: #9BA3B4;       /* texto de apoio */
+  --hot: #FF7A1A;         /* laranja AtivaPlays */
+  --hot-2: #F4433C;       /* vermelho do degradê */
+  --hot-ink: #FFA466;     /* laranja para texto */
+  --on-hot: #1B0E04;      /* texto em cima do laranja */
+  --hot-soft: rgba(255,122,26,.13);
+  --hot-line: rgba(255,122,26,.34);
+  --live: #3DDC97;        /* "tudo certo" */
+  --live-soft: rgba(61,220,151,.13);
+  --nav: rgba(11,12,16,.78);
+  --card-shadow: none;
+  --lift: 0 40px 80px -36px rgba(0,0,0,.95);
+  --hero-glow: rgba(255,122,26,.20);
   --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
   --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: dark;
 }
+:root[data-theme="light"] {
+  --ground: #F6F7FA;
+  --band: #ECEFF4;
+  --panel: #FFFFFF;
+  --panel-2: #F1F3F7;
+  --line: rgba(17,24,39,.10);
+  --line-2: rgba(17,24,39,.22);
+  --ink: #131722;
+  --muted: #566072;
+  --hot-ink: #B8420A;
+  --hot-soft: rgba(255,122,26,.12);
+  --hot-line: rgba(232,89,12,.34);
+  --live: #0A7F56;
+  --live-soft: rgba(16,163,112,.12);
+  --nav: rgba(246,247,250,.82);
+  --card-shadow: 0 1px 2px rgba(16,24,40,.04), 0 6px 18px rgba(16,24,40,.05);
+  --lift: 0 40px 80px -40px rgba(16,24,40,.55);
+  --hero-glow: rgba(255,122,26,.24);
+  color-scheme: light;
+}
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1rem/1.6 var(--body); -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
-.wrap { width: 100%; max-width: 72rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+figure { margin: 0; }
+.wrap { width: 100%; max-width: 72rem; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
 h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
-h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); font-weight: 800; }
-h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.85rem); font-weight: 800; }
+h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
 p { margin: 0; }
-.lead { color: var(--muted); font-size: 1.125rem; max-width: 40rem; }
-.eyebrow { font: 600 0.78rem/1 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--hot); }
+.lead { color: var(--muted); font-size: 1.125rem; max-width: 40rem; text-wrap: pretty; }
+.eyebrow { font: 600 0.78rem/1 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--hot-ink); }
 .grad { background: linear-gradient(90deg, var(--hot), var(--hot-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* ---------- topo ---------- */
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
-.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--ground) 86%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-.nav .wrap { display: flex; align-items: center; gap: 1.5rem; height: 4rem; }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--nav); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 1.25rem; height: 4rem; }
 .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; font: 800 1.35rem/1 var(--display); letter-spacing: -0.02em; }
 .brand img { width: 2rem; height: 2rem; }
 .brand b { color: var(--hot); font-weight: 800; }
-.nav nav { display: flex; gap: 1.5rem; margin-left: auto; }
-.nav nav a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 0.95rem; }
-.nav nav a:hover { color: var(--ink); }
-.nav .cta { padding: 0.55rem 1rem; }
-@media (max-width: 820px) { .nav nav { display: none; } .nav .cta { margin-left: auto; } }
+.nav nav { display: flex; gap: 0.25rem; margin-left: auto; }
+.nav nav a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 0.94rem; padding: 0.5rem 0.75rem; border-radius: 999px; transition: color .15s, background .15s; }
+.nav nav a:hover { color: var(--ink); background: var(--hot-soft); }
+.nav .cta { padding: 0.6rem 1.05rem; font-size: 0.95rem; }
+.tbtn { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; flex: none; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; box-shadow: var(--card-shadow); transition: color .15s, border-color .15s; }
+.tbtn:hover { color: var(--ink); border-color: var(--line-2); }
+.tbtn svg { width: 1.15rem; height: 1.15rem; }
+.tbtn .moon { display: none; }
+[data-theme="light"] .tbtn .sun { display: none; }
+[data-theme="light"] .tbtn .moon { display: block; }
+@media (max-width: 900px) { .nav nav { display: none; } .tbtn { margin-left: auto; } }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.85rem 1.35rem; border-radius: 999px; font: 600 1rem/1 var(--body); text-decoration: none; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; transition: transform .15s, border-color .15s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.85rem 1.35rem; border-radius: 999px; font: 600 1rem/1 var(--body); text-decoration: none; border: 1px solid var(--line-2); background: var(--panel); color: var(--ink); cursor: pointer; box-shadow: var(--card-shadow); transition: transform .15s, border-color .15s, filter .15s, box-shadow .15s; }
 .btn:hover { transform: translateY(-1px); border-color: var(--muted); }
-.btn.hot { background: linear-gradient(90deg, var(--hot), var(--hot-2)); border-color: transparent; color: #fff; box-shadow: 0 10px 30px -12px var(--hot); }
+.btn.hot { background: linear-gradient(90deg, var(--hot), var(--hot-2)); border-color: transparent; color: var(--on-hot); font-weight: 700; box-shadow: 0 12px 30px -12px var(--hot); }
+.btn.hot:hover { filter: brightness(1.06) saturate(1.05); }
 .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
-.btn svg { width: 1.1rem; height: 1.1rem; }
+.btn svg { width: 1.1rem; height: 1.1rem; flex: none; }
 
 /* ---------- abertura ---------- */
-.hero { position: relative; overflow: hidden; padding-block: 4.5rem 3rem; }
-.hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 70%; background: radial-gradient(60% 60% at 70% 30%, color-mix(in srgb, var(--hot) 28%, transparent), transparent 70%); pointer-events: none; }
-.hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 3rem; align-items: center; }
-.hero h1 { font-size: clamp(2.8rem, 7vw, 5.4rem); font-weight: 800; }
-.hero .lead { margin-top: 1.25rem; }
-.hero .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-.hero .chips { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 2rem; color: var(--muted); font-size: 0.9rem; }
+.hero { position: relative; overflow: hidden; padding-block: 4.75rem 0; text-align: center; }
+.hero::before { content: ""; position: absolute; inset: -8rem -10% auto; height: 46rem; background: radial-gradient(50% 50% at 50% 32%, var(--hero-glow), transparent 72%); pointer-events: none; }
+.hero .wrap { position: relative; display: grid; justify-items: center; }
+.hero .kick { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.5rem 0.9rem; border-radius: 999px; border: 1px solid var(--hot-line); background: var(--hot-soft); }
+.hero .kick i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--hot); box-shadow: 0 0 0 3px var(--hot-soft); }
+.hero h1 { font-size: clamp(2.7rem, 7.2vw, 5.25rem); font-weight: 800; margin-top: 1.5rem; letter-spacing: -0.035em; }
+.hero .lead { margin-top: 1.4rem; max-width: 43rem; }
+.hero .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 2rem; }
+.hero .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; margin-top: 1.6rem; color: var(--muted); font-size: 0.9rem; }
 .hero .chips span { display: inline-flex; align-items: center; gap: 0.45rem; }
-.hero .chips i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 25%, transparent); }
-@media (max-width: 900px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } }
+.hero .chips i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 3px var(--live-soft); }
 
 /* TV com a tela real do app */
-.tv { position: relative; }
-.tv .screen { border-radius: 0.9rem; padding: 0.55rem; background: linear-gradient(180deg, #2A2A30, #121215); box-shadow: 0 40px 80px -30px #000, 0 0 0 1px #34343B; }
-.tv .screen img { border-radius: 0.45rem; aspect-ratio: 16 / 9; width: 100%; object-fit: cover; }
-.tv .stand { width: 34%; height: 0.9rem; margin: 0 auto; background: linear-gradient(180deg, #1D1D22, #0E0E10); border-radius: 0 0 0.6rem 0.6rem; }
-.tv .glow { position: absolute; inset: 8% 6% 10%; background: linear-gradient(90deg, var(--hot), var(--hot-2)); filter: blur(60px); opacity: 0.22; z-index: -1; }
+.tv { position: relative; width: min(100%, 62rem); margin-top: 3.5rem; }
+.tv .screen { border-radius: 1.1rem; padding: 0.55rem; background: linear-gradient(180deg, #2B2E37, #121318); box-shadow: var(--lift), 0 0 0 1px #363A45; }
+.tv .screen img { border-radius: 0.6rem; aspect-ratio: 16 / 9; width: 100%; object-fit: cover; }
+.tv .stand { width: 26%; height: 0.8rem; margin: 0 auto; background: linear-gradient(180deg, #22252D, #101116); border-radius: 0 0 0.7rem 0.7rem; }
+.tv .glow { position: absolute; inset: 10% 4% 6%; background: linear-gradient(90deg, var(--hot), var(--hot-2)); filter: blur(80px); opacity: 0.28; z-index: -1; }
 
-/* ---------- aviso ---------- */
-.note { border-block: 1px solid var(--line); background: var(--panel); }
-.note .wrap { padding-block: 1.1rem; color: var(--muted); font-size: 0.92rem; display: flex; gap: 0.75rem; align-items: flex-start; }
+/* aviso: o app é só o reprodutor */
+.note { display: flex; gap: 0.7rem; align-items: flex-start; text-align: left; max-width: 46rem; margin: 2.75rem auto 0; padding: 0.9rem 1.1rem; border: 1px solid var(--line); border-radius: 0.9rem; background: var(--panel); color: var(--muted); font-size: 0.9rem; box-shadow: var(--card-shadow); }
+.note svg { flex: none; margin-top: 2px; color: var(--hot); }
 .note strong { color: var(--ink); }
 
-section.block { padding-block: 5.5rem; }
-.head { display: grid; gap: 0.9rem; margin-bottom: 2.75rem; }
+section.block { padding-block: 6rem; }
+.head { display: grid; gap: 0.9rem; margin-bottom: 3rem; }
+.head.mid { justify-items: center; text-align: center; }
+
+/* ---------- telas do app, uma por bloco ---------- */
+.show { display: grid; gap: 5rem; }
+.feat { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; }
+.feat:nth-child(even) .pic { order: 2; }
+.feat .pic { position: relative; }
+.feat .pic img { border-radius: 0.9rem; border: 1px solid var(--line-2); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; box-shadow: var(--lift); }
+.feat .txt { display: grid; gap: 0.9rem; align-content: start; }
+.feat h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.feat p { color: var(--muted); }
+.ticks { list-style: none; margin: 0.35rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.ticks li { display: flex; gap: 0.65rem; align-items: flex-start; font-size: 0.97rem; }
+.ticks li::before { content: ""; flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.15rem; border-radius: 50%; background: var(--hot-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF7A1A' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center / 0.8rem no-repeat; }
+@media (max-width: 860px) { .show { gap: 3.5rem; } .feat { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .feat:nth-child(even) .pic { order: 0; } }
 
 /* ---------- vantagens ---------- */
-.perks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 1.1rem; overflow: hidden; }
-.perk { background: var(--ground); padding: 1.75rem; display: grid; gap: 0.6rem; align-content: start; min-width: 0; }
-.perk .ico { width: 2.6rem; height: 2.6rem; border-radius: 0.7rem; display: grid; place-items: center; background: color-mix(in srgb, var(--hot) 16%, transparent); color: var(--hot); margin-bottom: 0.4rem; }
-.perk .ico svg { width: 1.35rem; height: 1.35rem; }
+.perks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 5rem; }
+.perk { background: var(--panel); border: 1px solid var(--line); border-radius: 1.1rem; padding: 1.6rem; display: grid; gap: 0.55rem; align-content: start; min-width: 0; box-shadow: var(--card-shadow); transition: border-color .2s, transform .2s; }
+.perk:hover { border-color: var(--hot-line); transform: translateY(-2px); }
+.perk .ico { width: 2.6rem; height: 2.6rem; border-radius: 0.75rem; display: grid; place-items: center; background: var(--hot-soft); color: var(--hot); margin-bottom: 0.5rem; }
+.perk .ico svg { width: 1.3rem; height: 1.3rem; }
 .perk p { color: var(--muted); font-size: 0.95rem; }
-.q { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.4rem; }
-.q span { font: 600 0.72rem/1 var(--body); padding: 0.35rem 0.5rem; border-radius: 0.35rem; border: 1px solid var(--line); color: var(--muted); }
-.q span.on { border-color: var(--hot); color: var(--hot); }
-@media (max-width: 900px) { .perks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.q { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
+.q span { font: 600 0.72rem/1 var(--body); padding: 0.38rem 0.55rem; border-radius: 0.4rem; border: 1px solid var(--line-2); color: var(--muted); }
+.q span.on { border-color: var(--hot); color: var(--on-hot); background: var(--hot); }
+@media (max-width: 900px) { .perks { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 3.5rem; } }
 @media (max-width: 560px) { .perks { grid-template-columns: minmax(0, 1fr); } }
 
-/* ---------- telas ---------- */
-.shots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; }
-.shot { display: grid; gap: 0.85rem; min-width: 0; }
-.shot img { border-radius: 0.8rem; border: 1px solid var(--line); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
-.shot figcaption { color: var(--muted); font-size: 0.95rem; }
-.shot figcaption b { color: var(--ink); font-weight: 600; }
-figure { margin: 0; }
-@media (max-width: 760px) { .shots { grid-template-columns: minmax(0, 1fr); } }
-
 /* ---------- baixar ---------- */
+.band { background: var(--band); border-block: 1px solid var(--line); }
+.ver { display: inline-flex; align-items: center; gap: 0.5rem; justify-self: start; padding: 0.45rem 0.8rem; border-radius: 999px; background: var(--live-soft); color: var(--live); font: 600 0.85rem/1.2 var(--body); }
+.ver i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: currentColor; flex: none; }
+.head.mid .ver { justify-self: center; }
 .devices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.dev { border: 1px solid var(--line); border-radius: 1rem; padding: 1.5rem; display: grid; gap: 0.75rem; align-content: start; background: var(--panel); min-width: 0; }
-.dev .top { display: flex; align-items: center; gap: 0.75rem; }
-.dev .top svg { width: 1.6rem; height: 1.6rem; color: var(--hot); flex: none; }
+.dev { border: 1px solid var(--line); border-radius: 1.1rem; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.8rem; background: var(--panel); min-width: 0; box-shadow: var(--card-shadow); transition: border-color .2s, transform .2s; }
+.dev:hover { border-color: var(--hot-line); transform: translateY(-2px); }
+.dev .top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.dev .di { width: 2.9rem; height: 2.9rem; border-radius: 0.8rem; display: grid; place-items: center; background: var(--hot-soft); color: var(--hot); flex: none; }
+.dev .di svg { width: 1.45rem; height: 1.45rem; }
+.dev h3 { margin-top: 0.35rem; }
 .dev p { color: var(--muted); font-size: 0.93rem; }
-.code { display: flex; align-items: center; gap: 0.5rem; border: 1px dashed var(--line); border-radius: 0.6rem; padding: 0.55rem 0.55rem 0.55rem 0.8rem; font: 600 0.98rem/1.2 ui-monospace, "Cascadia Code", Consolas, monospace; min-width: 0; }
+.dev .go { margin-top: auto; padding-top: 0.5rem; display: grid; }
+.code { display: flex; align-items: center; gap: 0.5rem; border: 1px dashed var(--hot-line); background: var(--hot-soft); border-radius: 999px; padding: 0.4rem 0.4rem 0.4rem 1.1rem; font: 600 0.98rem/1.2 ui-monospace, "Cascadia Code", Consolas, monospace; min-width: 0; }
 .code span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.code button { flex: none; border: 0; background: var(--line); color: var(--ink); font: 600 0.8rem/1 var(--body); padding: 0.5rem 0.7rem; border-radius: 0.4rem; cursor: pointer; }
-.dev .btn { justify-self: start; margin-top: 0.25rem; }
-.tag { justify-self: start; font: 600 0.72rem/1 var(--body); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35rem 0.55rem; border-radius: 0.35rem; background: color-mix(in srgb, var(--live) 15%, transparent); color: var(--live); }
-.tag.help { background: color-mix(in srgb, var(--hot) 15%, transparent); color: var(--hot); }
+.code button { flex: none; border: 0; background: var(--ink); color: var(--ground); font: 600 0.82rem/1 var(--body); padding: 0.62rem 0.9rem; border-radius: 999px; cursor: pointer; }
+.tag { font: 600 0.7rem/1 var(--body); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.4rem 0.6rem; border-radius: 999px; background: var(--live-soft); color: var(--live); white-space: nowrap; }
+.tag.help { background: var(--hot-soft); color: var(--hot-ink); }
 @media (max-width: 900px) { .devices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .devices { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- como ativar ---------- */
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; counter-reset: s; }
-.steps li { counter-increment: s; display: grid; gap: 0.55rem; align-content: start; padding-top: 1.25rem; border-top: 2px solid var(--line); min-width: 0; }
-.steps li::before { content: counter(s); font: 800 2.6rem/1 var(--display); color: var(--hot); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; counter-reset: s; }
+.steps li { counter-increment: s; position: relative; display: grid; gap: 0.55rem; align-content: start; min-width: 0; }
+.steps li::before { content: counter(s); width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(135deg, var(--hot), var(--hot-2)); color: var(--on-hot); font: 800 1.15rem/1 var(--display); margin-bottom: 0.6rem; box-shadow: 0 10px 24px -10px var(--hot); position: relative; z-index: 1; }
+.steps li::after { content: ""; position: absolute; top: 1.375rem; left: 3.5rem; right: -0.75rem; height: 2px; background: linear-gradient(90deg, var(--hot-line), var(--line)); }
+.steps li:last-child::after { display: none; }
 .steps p { color: var(--muted); font-size: 0.95rem; }
-.mac { margin-top: 0.4rem; font: 600 0.85rem/1.5 ui-monospace, Consolas, monospace; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.55rem 0.7rem; }
-.mac small { display: block; color: var(--muted); font: 600 0.68rem/1.4 var(--body); letter-spacing: 0.1em; }
-@media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mac { margin-top: 0.4rem; font: 600 0.85rem/1.5 ui-monospace, Consolas, monospace; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.65rem 0.8rem; box-shadow: var(--card-shadow); }
+.mac small { display: block; color: var(--muted); font: 600 0.66rem/1.4 var(--body); letter-spacing: 0.1em; }
+@media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; } .steps li::after { display: none; } }
 @media (max-width: 520px) { .steps { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- revenda + suporte ---------- */
-.duo { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.25rem; }
-.card { border: 1px solid var(--line); border-radius: 1.1rem; padding: 2rem; display: grid; gap: 1rem; align-content: start; min-width: 0; }
-.card.warm { background: radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--hot) 22%, var(--panel)), var(--panel) 60%); }
-.card ul { margin: 0; padding-left: 1.1rem; color: var(--muted); display: grid; gap: 0.35rem; }
-.card .row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
-.support { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; align-items: center; }
-.support img { width: 7.5rem; height: 7.5rem; border-radius: 0.7rem; background: #fff; padding: 0.4rem; }
-.phone { font: 800 1.5rem/1.2 var(--display); letter-spacing: -0.01em; }
-@media (max-width: 820px) { .duo { grid-template-columns: minmax(0, 1fr); } }
+.duo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.25rem; }
+.card { border: 1px solid var(--line); border-radius: 1.25rem; padding: 2.25rem; display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; background: var(--panel); box-shadow: var(--card-shadow); }
+.card.warm { border-color: var(--hot-line); background: radial-gradient(120% 120% at 0% 0%, var(--hot-soft), transparent 62%), var(--panel); }
+.card h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); }
+.card .row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: auto; padding-top: 0.75rem; }
+.support { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.4rem; align-items: center; }
+.support img { width: 8.5rem; height: 8.5rem; border-radius: 0.9rem; background: #fff; padding: 0.45rem; border: 1px solid var(--line); }
+.phone { font: 800 1.6rem/1.2 var(--display); letter-spacing: -0.01em; }
+.support p + p { color: var(--muted); margin-top: 0.4rem; }
+@media (max-width: 860px) { .duo { grid-template-columns: minmax(0, 1fr); } .card { padding: 1.6rem; } }
 @media (max-width: 420px) { .support { grid-template-columns: minmax(0, 1fr); } }
 
-footer { border-top: 1px solid var(--line); }
-footer .wrap { padding-block: 2rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; color: var(--muted); font-size: 0.88rem; }
-footer nav { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-left: auto; }
-footer a { text-decoration: none; }
-footer a:hover { color: var(--ink); }
+/* ---------- rodapé ---------- */
+footer { border-top: 1px solid var(--line); background: var(--band); }
+footer .cols { padding-block: 3rem 2rem; display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)); gap: 2rem; }
+footer .about p { color: var(--muted); font-size: 0.92rem; max-width: 26rem; margin-top: 0.9rem; }
+footer h4 { margin: 0 0 0.9rem; font: 600 0.75rem/1 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+footer ul a { text-decoration: none; color: var(--ink); font-size: 0.95rem; }
+footer ul a:hover { color: var(--hot-ink); }
+footer .fine { border-top: 1px solid var(--line); padding-block: 1.25rem; color: var(--muted); font-size: 0.82rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; }
+@media (max-width: 720px) { footer .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } footer .about { grid-column: 1 / -1; } }
 
-.toast { position: fixed; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(150%); background: var(--ink); color: var(--ground); font-weight: 600; padding: 0.7rem 1.1rem; border-radius: 999px; transition: transform .25s; z-index: 20; }
-.toast.on { transform: translateX(-50%) translateY(0); }
+/* aviso de "copiado": some de verdade quando não está em uso */
+.toast { position: fixed; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(1rem); background: var(--ink); color: var(--ground); font-weight: 600; padding: 0.7rem 1.1rem; border-radius: 999px; opacity: 0; visibility: hidden; pointer-events: none; transition: transform .25s, opacity .25s, visibility .25s; z-index: 20; box-shadow: var(--lift); }
+.toast.on { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; }
+
+/* entrada suave dos blocos ao rolar (só com JavaScript ligado) */
+.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.js .rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; } }
+
+/* celular: topo enxuto e menos espaço entre os blocos */
+.btn { white-space: nowrap; }
+@media (max-width: 700px) {
+  section.block { padding-block: 4rem; }
+  .hero { padding-top: 3rem; }
+  .tv { margin-top: 2.5rem; }
+  .head { margin-bottom: 2.25rem; }
+}
+@media (max-width: 440px) {
+  .nav .wrap { gap: 0.6rem; }
+  .brand { font-size: 1.2rem; gap: 0.45rem; }
+  .brand img { width: 1.75rem; height: 1.75rem; }
+  .nav .cta { padding: 0.6rem 0.9rem; font-size: 0.9rem; }
+  .hero .actions .btn { flex: 1 1 auto; }
+}
+@media (max-width: 350px) { .nav .cta { display: none; } }
 </style>
 </head>
 <body>
@@ -171,6 +261,10 @@ footer a:hover { color: var(--ink); }
       <a href="#revenda">Seja revendedor</a>
       <a href="#suporte">Suporte</a>
     </nav>
+    <button class="tbtn" type="button" id="tema" aria-label="Trocar entre modo claro e escuro" title="Modo claro / escuro">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
     <a class="btn hot cta" href="#baixar">Baixar agora</a>
   </div>
 </header>
@@ -178,88 +272,124 @@ footer a:hover { color: var(--ink); }
 <main id="inicio">
   <section class="hero">
     <div class="wrap">
-      <div>
-        <p class="eyebrow">Player de TV, filmes e séries</p>
-        <h1 style="margin-top:1rem">Sua lista na TV, <span class="grad">do jeito certo.</span></h1>
-        <p class="lead">O AtivaPlays organiza seus canais, filmes e séries numa tela de cinema, feita para o controle remoto: destaque em tela cheia, player completo, perfil infantil e abertura na hora. Funciona na Smart TV, na TV Box, no celular e no computador.</p>
-        <div class="actions">
-          <a class="btn hot" href="#baixar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-            Baixar o app
-          </a>
-          <a class="btn" href="#ativar">Como ativar</a>
-        </div>
-        <div class="chips">
-          <span><i></i>Android TV e Google TV</span>
-          <span><i></i>Samsung e LG</span>
-          <span><i></i>Celular, tablet e PC</span>
-        </div>
+      <p class="eyebrow kick"><i></i>Player de TV, filmes e séries</p>
+      <h1>Sua lista na TV, <span class="grad">do jeito certo.</span></h1>
+      <p class="lead">O AtivaPlays organiza seus canais, filmes e séries numa tela de cinema, feita para o controle remoto: destaque em tela cheia, player completo, perfil infantil e abertura na hora.</p>
+      <div class="actions">
+        <a class="btn hot" href="#baixar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+          Baixar o app
+        </a>
+        <a class="btn" href="#ativar">Como ativar</a>
+      </div>
+      <div class="chips">
+        <span><i></i>Android TV e Google TV</span>
+        <span><i></i>Samsung e LG</span>
+        <span><i></i>Celular, tablet e PC</span>
       </div>
       <div class="tv" aria-label="Tela inicial do AtivaPlays numa TV">
         <div class="glow"></div>
         <div class="screen"><img src="img/app-home.jpg" alt="Tela de filmes do AtivaPlays com o filme em destaque de ponta a ponta e fileiras de capas" width="1920" height="1080"></div>
         <div class="stand"></div>
       </div>
+      <div class="note">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.5"/></svg>
+        <p><strong>O AtivaPlays é um aplicativo reprodutor.</strong> Ele toca a lista que você já tem (Xtream ou M3U), cadastrada pelo seu revendedor. Use somente listas que você tem direito de assistir.</p>
+      </div>
     </div>
   </section>
 
-  <div class="note">
-    <div class="wrap">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:2px;color:var(--hot)"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.5"/></svg>
-      <p><strong>O AtivaPlays é um aplicativo reprodutor.</strong> Ele toca a lista que você já tem (Xtream ou M3U), cadastrada pelo seu revendedor. Use somente listas que você tem direito de assistir.</p>
-    </div>
-  </div>
-
   <section class="block" id="recursos">
     <div class="wrap">
-      <div class="head">
+      <div class="head mid rv">
         <p class="eyebrow">Recursos</p>
         <h2>Feito para quem assiste no sofá</h2>
         <p class="lead">Tudo pensado para o controle remoto: poucos cliques, letras grandes e a imagem começando rápido.</p>
       </div>
+
+      <div class="show">
+        <article class="feat rv">
+          <figure class="pic"><img src="img/app-live.jpg" alt="Central de canais do AtivaPlays com pastas, lista de canais e prévia" width="1920" height="1080" loading="lazy"></figure>
+          <div class="txt">
+            <p class="eyebrow">TV ao vivo</p>
+            <h3>TV ao vivo de verdade</h3>
+            <p>Pastas à esquerda, com Favoritos e Vistos por último, canais no meio com o que está passando e a prévia ao lado.</p>
+            <ul class="ticks">
+              <li>Lista de canais dentro do player</li>
+              <li>Número do canal pelo controle; o 0 volta ao anterior</li>
+              <li>A TV lembra a pasta onde você estava</li>
+            </ul>
+          </div>
+        </article>
+        <article class="feat rv">
+          <figure class="pic"><img src="img/app-movies.jpg" alt="Ficha do filme no AtivaPlays com nota, duração, elenco e Mais como este" width="1920" height="1080" loading="lazy"></figure>
+          <div class="txt">
+            <p class="eyebrow">Filmes</p>
+            <h3>Visual de cinema</h3>
+            <p>Destaque de ponta a ponta com a imagem do filme e selo de lançamento nas novidades.</p>
+            <ul class="ticks">
+              <li>Nota, duração e "termina às" na ficha</li>
+              <li>Elenco do filme</li>
+              <li>Fileira "Mais como este"</li>
+            </ul>
+          </div>
+        </article>
+        <article class="feat rv">
+          <figure class="pic"><img src="img/app-serie.jpg" alt="Série no AtivaPlays com temporadas e episódios com imagem e resumo" width="1920" height="1080" loading="lazy"></figure>
+          <div class="txt">
+            <p class="eyebrow">Séries</p>
+            <h3>Continue de onde parou</h3>
+            <p>A série abre na temporada onde você parou, com imagem e resumo de cada episódio.</p>
+            <ul class="ticks">
+              <li>Próximo episódio com contagem</li>
+              <li>Pular abertura</li>
+              <li>Episódios com imagem e marca de assistido</li>
+            </ul>
+          </div>
+        </article>
+        <article class="feat rv">
+          <figure class="pic"><img src="img/app-perfis.jpg" alt="Tela de perfis do AtivaPlays com perfil infantil" width="1920" height="1080" loading="lazy"></figure>
+          <div class="txt">
+            <p class="eyebrow">Perfis</p>
+            <h3>Um perfil para cada pessoa</h3>
+            <p>Um perfil para cada pessoa da casa, cada um com a sua cor.</p>
+            <ul class="ticks">
+              <li>Perfil KIDS só com desenhos e filmes para crianças</li>
+              <li>Qualquer perfil pode ter senha</li>
+              <li>Conteúdo +18 trancado com o seu PIN</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
       <div class="perks">
-        <div class="perk">
+        <div class="perk rv">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg></div>
           <h3>Abre na hora</h3>
           <p>O app guarda suas pastas na TV e abre direto no Início, sem esperar. Leve até em TV mais simples, sem travar.</p>
         </div>
-        <div class="perk">
+        <div class="perk rv">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div>
           <h3>Todas as telas</h3>
           <p>Android TV, Google TV, Fire TV, TV Box, Samsung, LG, celular, tablet e Windows. O mesmo visual em todos.</p>
         </div>
-        <div class="perk">
+        <div class="perk rv">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h6"/></svg></div>
           <h3>Qualidade dentro do canal</h3>
           <p>Canais repetidos viram um só. A qualidade você escolhe no próprio player, como no YouTube.</p>
           <div class="q" aria-hidden="true"><span>SD</span><span>HD</span><span class="on">FHD</span><span>H265</span><span>4K</span></div>
         </div>
-        <div class="perk">
+        <div class="perk rv">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
           <h3>Player completo</h3>
-          <p>Idioma do áudio, legendas, formato da tela e velocidade. Próximo episódio com contagem, pular abertura, tela de pausa e "termina às".</p>
+          <p>Idioma do áudio, legendas, formato da tela e velocidade. Tela de pausa e "termina às".</p>
         </div>
-        <div class="perk">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.6c2.2 0 3.9 1.3 4.7 3.9"/></svg></div>
-          <h3>Perfis e perfil infantil</h3>
-          <p>Um perfil para cada pessoa da casa, cada um com sua cor. O perfil KIDS mostra só desenhos e filmes para crianças, qualquer perfil pode ter senha e o +18 fica trancado com o seu PIN.</p>
-        </div>
-        <div class="perk">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="m10 8 5 3-5 3z"/></svg></div>
-          <h3>Visual de cinema</h3>
-          <p>Destaque de ponta a ponta com a imagem do filme, selo de lançamento, "Mais como este", episódios com imagem e marca de assistido.</p>
-        </div>
-        <div class="perk">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/><path d="M8 3v18"/></svg></div>
-          <h3>TV ao vivo de verdade</h3>
-          <p>Lista de canais dentro do player, número do canal pelo controle, 0 volta ao anterior, "Vistos por último" e a TV lembra a sua pasta.</p>
-        </div>
-        <div class="perk">
+        <div class="perk rv">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg></div>
           <h3>Suporte no WhatsApp</h3>
           <p>Ativação, recarga e problemas: tudo num número só, com gente de verdade respondendo.</p>
         </div>
-        <div class="perk">
+        <div class="perk rv">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
           <h3>Sempre atualizado</h3>
           <p>Quando sai versão nova, o app avisa na tela e atualiza com um botão no Android e no PC. Na TV, as novidades chegam pelo seu revendedor.</p>
@@ -268,73 +398,50 @@ footer a:hover { color: var(--ink); }
     </div>
   </section>
 
-  <section class="block" style="padding-top:0">
+  <section class="block band" id="baixar">
     <div class="wrap">
-      <div class="shots">
-        <figure class="shot">
-          <img src="img/app-live.jpg" alt="Central de canais do AtivaPlays com pastas, lista de canais e prévia" width="1920" height="1080" loading="lazy">
-          <figcaption><b>TV ao vivo.</b> Pastas à esquerda (com Favoritos e Vistos por último), canais no meio com o que está passando e a prévia ao lado.</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="img/app-movies.jpg" alt="Ficha do filme no AtivaPlays com nota, duração, elenco e Mais como este" width="1920" height="1080" loading="lazy">
-          <figcaption><b>Ficha do filme.</b> Nota, duração, "termina às", elenco e a fileira "Mais como este".</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="img/app-serie.jpg" alt="Série no AtivaPlays com temporadas e episódios com imagem e resumo" width="1920" height="1080" loading="lazy">
-          <figcaption><b>Séries.</b> Abre na temporada onde você parou, com imagem e resumo de cada episódio.</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="img/app-perfis.jpg" alt="Tela de perfis do AtivaPlays com perfil infantil" width="1920" height="1080" loading="lazy">
-          <figcaption><b>Perfis.</b> Um para cada pessoa, com senha se quiser, e o perfil infantil KIDS, só com conteúdo para crianças.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="baixar" style="background:var(--panel);border-block:1px solid var(--line)">
-    <div class="wrap">
-      <div class="head">
+      <div class="head mid rv">
         <p class="eyebrow">Baixar</p>
         <h2>Escolha o seu aparelho</h2>
         <p class="lead">Instale, abra e anote os códigos que aparecem na tela. Depois é só ativar.</p>
-        <p class="lead" style="font-size:.95rem;margin-top:.5rem"><b>Versão atual: 3.7.3</b> (dezembro de 2026) em todos os aparelhos: Android TV, TV Box, celular, tablet, Windows, Samsung e LG.</p>
+        <p class="ver"><i></i>Versão atual: 3.7.3 (dezembro de 2026), em todos os aparelhos</p>
       </div>
       <div class="devices">
-        <article class="dev">
-          <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg><h3>Android TV, Google TV e TV Box</h3></div>
-          <span class="tag">Download direto</span>
+        <article class="dev rv">
+          <div class="top"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg></span><span class="tag">Download direto</span></div>
+          <h3>Android TV, Google TV e TV Box</h3>
           <p>TCL, Philips, Sony, Xiaomi Mi Box, TV Box e Fire TV. Instale o app <b>Downloader</b> na loja da TV e digite:</p>
-          <div class="code"><span id="c-tv">is.gd/ativaplays</span><button type="button" data-copy="c-tv">Copiar</button></div>
+          <div class="go"><div class="code"><span id="c-tv">is.gd/ativaplays</span><button type="button" data-copy="c-tv">Copiar</button></div></div>
         </article>
-        <article class="dev">
-          <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><h3>Celular e tablet Android</h3></div>
-          <span class="tag">Download direto</span>
+        <article class="dev rv">
+          <div class="top"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span class="tag">Download direto</span></div>
+          <h3>Celular e tablet Android</h3>
           <p>Baixe o arquivo e toque nele para instalar. Se o Android pedir, permita "instalar apps desconhecidos".</p>
-          <a class="btn hot" href="https://bertolinonicollas09-sketch.github.io/ativaplays-painel/tv.apk">Baixar para Android</a>
+          <div class="go"><a class="btn hot" href="https://bertolinonicollas09-sketch.github.io/ativaplays-painel/tv.apk">Baixar para Android</a></div>
         </article>
-        <article class="dev">
-          <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M2 20h20"/></svg><h3>Computador Windows</h3></div>
-          <span class="tag">Download direto</span>
+        <article class="dev rv">
+          <div class="top"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M2 20h20"/></svg></span><span class="tag">Download direto</span></div>
+          <h3>Computador Windows</h3>
           <p>Baixe o instalador, abra e pronto: o AtivaPlays fica com atalho na área de trabalho e no menu Iniciar.</p>
-          <a class="btn hot" href="https://bertolinonicollas09-sketch.github.io/ativaplays-painel/pc.exe">Baixar para Windows</a>
+          <div class="go"><a class="btn hot" href="https://bertolinonicollas09-sketch.github.io/ativaplays-painel/pc.exe">Baixar para Windows</a></div>
         </article>
-        <article class="dev">
-          <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></svg><h3>Smart TV Samsung</h3></div>
-          <span class="tag help">Com o suporte</span>
+        <article class="dev rv">
+          <div class="top"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></svg></span><span class="tag help">Com o suporte</span></div>
+          <h3>Smart TV Samsung</h3>
           <p>Modelos de 2018 em diante (Tizen). A instalação é feita junto com o nosso suporte, sem custo extra.</p>
-          <a class="btn" href="https://wa.me/5511985108317?text=Ol%C3%A1!%20Quero%20instalar%20o%20AtivaPlays%20na%20minha%20TV%20Samsung." target="_blank" rel="noopener">Pedir instalação</a>
+          <div class="go"><a class="btn" href="https://wa.me/5511985108317?text=Ol%C3%A1!%20Quero%20instalar%20o%20AtivaPlays%20na%20minha%20TV%20Samsung." target="_blank" rel="noopener">Pedir instalação</a></div>
         </article>
-        <article class="dev">
-          <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></svg><h3>Smart TV LG</h3></div>
-          <span class="tag help">Com o suporte</span>
+        <article class="dev rv">
+          <div class="top"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></svg></span><span class="tag help">Com o suporte</span></div>
+          <h3>Smart TV LG</h3>
           <p>TVs e monitores LG com webOS. A instalação é feita junto com o nosso suporte.</p>
-          <a class="btn" href="https://wa.me/5511985108317?text=Ol%C3%A1!%20Quero%20instalar%20o%20AtivaPlays%20na%20minha%20TV%20LG." target="_blank" rel="noopener">Pedir instalação</a>
+          <div class="go"><a class="btn" href="https://wa.me/5511985108317?text=Ol%C3%A1!%20Quero%20instalar%20o%20AtivaPlays%20na%20minha%20TV%20LG." target="_blank" rel="noopener">Pedir instalação</a></div>
         </article>
-        <article class="dev">
-          <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M9 9h6v6H9z"/></svg><h3>Passo a passo completo</h3></div>
-          <span class="tag">Guia</span>
-          <p>Fotos e explicação de cada aparelho, do zero até a primeira imagem na tela.</p>
-          <a class="btn" href="https://bertolinonicollas09-sketch.github.io/ativaplays-painel/instalar/">Abrir o guia</a>
+        <article class="dev rv">
+          <div class="top"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="tag">Guia</span></div>
+          <h3>Passo a passo completo</h3>
+          <p>A explicação de cada aparelho, do zero até a primeira imagem na tela.</p>
+          <div class="go"><a class="btn" href="https://bertolinonicollas09-sketch.github.io/ativaplays-painel/instalar/">Abrir o guia</a></div>
         </article>
       </div>
     </div>
@@ -342,11 +449,11 @@ footer a:hover { color: var(--ink); }
 
   <section class="block" id="ativar">
     <div class="wrap">
-      <div class="head">
+      <div class="head mid rv">
         <p class="eyebrow">Como ativar</p>
         <h2>Da instalação ao primeiro canal</h2>
       </div>
-      <ol class="steps">
+      <ol class="steps rv">
         <li>
           <h3>Instale</h3>
           <p>Baixe o AtivaPlays para o seu aparelho, na seção acima.</p>
@@ -370,27 +477,28 @@ footer a:hover { color: var(--ink); }
 
   <section class="block" style="padding-top:0">
     <div class="wrap duo">
-      <div class="card warm" id="revenda">
+      <div class="card warm rv" id="revenda">
         <p class="eyebrow">Seja revendedor</p>
-        <h2 style="font-size:clamp(1.7rem,3.4vw,2.4rem)">Venda ativações com o seu próprio painel</h2>
-        <ul>
-          <li>Ative clientes por 1, 3, 6 ou 12 meses.</li>
-          <li>Cadastre a lista do cliente, com DNS reserva.</li>
-          <li>Teste grátis antes de cobrar.</li>
-          <li>Painel que funciona no celular.</li>
+        <h2>Venda ativações com o seu próprio painel</h2>
+        <ul class="ticks">
+          <li>Ative clientes por 1, 3, 6 ou 12 meses</li>
+          <li>Cadastre a lista do cliente, com DNS reserva</li>
+          <li>Teste grátis antes de cobrar</li>
+          <li>Painel que funciona no celular</li>
         </ul>
         <div class="row">
           <a class="btn hot" href="https://wa.me/5511985108317?text=Ol%C3%A1!%20Quero%20ser%20revendedor%20AtivaPlays." target="_blank" rel="noopener">Quero revender</a>
           <a class="btn" href="https://bertolinonicollas09-sketch.github.io/ativaplays-painel/">Entrar no painel</a>
         </div>
       </div>
-      <div class="card" id="suporte">
+      <div class="card rv" id="suporte">
         <p class="eyebrow">Suporte</p>
+        <h2>Fale com a gente</h2>
         <div class="support">
-          <img src="img/qr-whatsapp.png" alt="QR Code do WhatsApp do suporte AtivaPlays" width="120" height="120">
+          <img src="img/qr-whatsapp.png" alt="QR Code do WhatsApp do suporte AtivaPlays" width="136" height="136">
           <div>
             <p class="phone">+55 11 98510-8317</p>
-            <p style="color:var(--muted);margin-top:.35rem">WhatsApp para ativação, recarga de créditos e qualquer problema no app.</p>
+            <p>WhatsApp para ativação, recarga de créditos e qualquer problema no app.</p>
           </div>
         </div>
         <div class="row">
@@ -403,16 +511,32 @@ footer a:hover { color: var(--ink); }
 </main>
 
 <footer>
-  <div class="wrap">
-    <a class="brand" href="#inicio" style="font-size:1.1rem"><img src="img/mascot.svg" alt="" style="width:1.6rem;height:1.6rem"><span>Ativa<b>Plays</b></span></a>
-    <span>Reprodutor de listas para TV, celular e PC.</span>
-    <nav aria-label="Rodapé">
-      <a href="#baixar">Baixar</a>
-      <a href="#ativar">Como ativar</a>
-      <a href="https://bertolinonicollas09-sketch.github.io/ativaplays-painel/">Painel</a>
-      <a href="https://wa.me/5511985108317" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="privacidade.html">Privacidade</a>
+  <div class="wrap cols">
+    <div class="about">
+      <a class="brand" href="#inicio"><img src="img/mascot.svg" alt=""><span>Ativa<b>Plays</b></span></a>
+      <p>Reprodutor de listas para TV, celular e PC. O app não traz canais nem filmes: ele toca a lista cadastrada para o seu aparelho.</p>
+    </div>
+    <nav aria-label="O aplicativo">
+      <h4>O aplicativo</h4>
+      <ul>
+        <li><a href="#recursos">Recursos</a></li>
+        <li><a href="#baixar">Baixar</a></li>
+        <li><a href="#ativar">Como ativar</a></li>
+        <li><a href="https://bertolinonicollas09-sketch.github.io/ativaplays-painel/instalar/">Passo a passo</a></li>
+      </ul>
     </nav>
+    <nav aria-label="Ajuda">
+      <h4>Ajuda</h4>
+      <ul>
+        <li><a href="https://wa.me/5511985108317" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://bertolinonicollas09-sketch.github.io/ativaplays-painel/">Painel do revendedor</a></li>
+        <li><a href="privacidade.html">Privacidade</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap fine">
+    <span>© 2026 AtivaPlays</span>
+    <span>Versão 3.7.3</span>
   </div>
 </footer>
 
@@ -443,6 +567,24 @@ footer a:hover { color: var(--ink); }
     if (b.dataset.copy) { var el = document.getElementById(b.dataset.copy); copy(el.textContent.trim(), el); }
     else { copy(b.dataset.copyText, null); }
   });
+
+  /* modo claro / escuro: o botão troca e guarda a escolha */
+  var root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
+  function paint() { if (meta) { meta.setAttribute('content', root.getAttribute('data-theme') === 'light' ? '#F6F7FA' : '#0B0C10'); } }
+  paint();
+  document.getElementById('tema').addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next); paint();
+    try { localStorage.setItem('ativa.theme', next); } catch (e) { /* sem storage: vale só nesta visita */ }
+  });
+
+  /* blocos aparecem suavemente ao rolar */
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (it) { if (it.isIntersecting) { it.target.classList.add('in'); io.unobserve(it.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>
