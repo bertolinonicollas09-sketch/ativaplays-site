@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AtivaPlays</title>
 <meta name="description" content="AtivaPlays: o player para assistir sua lista de canais, filmes e séries na TV, no celular e no computador.">
-<meta name="theme-color" content="#0B0C10">
+<meta name="theme-color" content="#07060C">
 <meta property="og:title" content="AtivaPlays">
 <meta property="og:description" content="Sua lista de canais, filmes e séries na TV, no celular e no PC.">
 <meta property="og:image" content="img/app-home.jpg">
@@ -16,381 +16,584 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800;125,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Layout: abertura centralizada com a TV grande ligada; depois blocos que
-   alternam texto e telas reais do app, como um folheto de loja de TV.
-   Dois temas (escuro e claro): as cores moram todas nas variáveis abaixo. */
+/* =====================================================================
+   SITE AtivaPlays — visual 6 "roxo escuro" (dezembro de 2026)
+   Mesmo estilo do painel: preto arroxeado com brilho violeta e pontinhos,
+   títulos gigantes em caixa alta, etiquetas em fonte mono, vidro e pílulas.
+   ===================================================================== */
 :root {
-  --ground: #0B0C10;      /* fundo */
-  --band: #0F1116;        /* faixa alternada */
-  --panel: #14171D;       /* cartões */
-  --panel-2: #1A1E26;
-  --line: rgba(255,255,255,.09);
-  --line-2: rgba(255,255,255,.18);
-  --ink: #F2F4F8;         /* texto principal */
-  --muted: #9BA3B4;       /* texto de apoio */
-  --hot: #FF7A1A;         /* laranja AtivaPlays */
-  --hot-2: #F4433C;       /* vermelho do degradê */
-  --hot-ink: #FFA466;     /* laranja para texto */
-  --on-hot: #1B0E04;      /* texto em cima do laranja */
-  --hot-soft: rgba(255,122,26,.13);
-  --hot-line: rgba(255,122,26,.34);
-  --live: #3DDC97;        /* "tudo certo" */
-  --live-soft: rgba(61,220,151,.13);
-  --nav: rgba(11,12,16,.78);
-  --card-shadow: none;
-  --lift: 0 40px 80px -36px rgba(0,0,0,.95);
-  --hero-glow: rgba(255,122,26,.20);
-  --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
-  --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --a-rgb: 157,123,255;
+  --accent: #9D7BFF; --accent-2: #7B4DFF; --accent-ink: #B9A3FF; --on-accent: #130B2B;
+  --bg: #07060C; --solid: #100D1A; --inset: #0B0913;
+  --glass: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.02));
+  --line: rgba(205,190,255,.09); --line-strong: rgba(205,190,255,.16); --line-hover: rgba(205,190,255,.34);
+  --text: #F5F3FB; --text-2: #D3CEE4; --muted: #918BAA; --faint: #5E5875;
+  --soft: rgba(var(--a-rgb), .14); --glow: rgba(var(--a-rgb), .34);
+  --top-bg: rgba(7,6,12,.72);
+  --shadow: 0 30px 80px rgba(0,0,0,.6);
+  --dots: rgba(190,170,255,.16);
+  --grad: linear-gradient(135deg, #C9B5FF, var(--accent) 45%, var(--accent-2));
+  --ok: #4ADE80;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Archivo", "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --wrap: 1240px;
   color-scheme: dark;
 }
 :root[data-theme="light"] {
-  --ground: #F6F7FA;
-  --band: #ECEFF4;
-  --panel: #FFFFFF;
-  --panel-2: #F1F3F7;
-  --line: rgba(17,24,39,.10);
-  --line-2: rgba(17,24,39,.22);
-  --ink: #131722;
-  --muted: #566072;
-  --hot-ink: #B8420A;
-  --hot-soft: rgba(255,122,26,.12);
-  --hot-line: rgba(232,89,12,.34);
-  --live: #0A7F56;
-  --live-soft: rgba(16,163,112,.12);
-  --nav: rgba(246,247,250,.82);
-  --card-shadow: 0 1px 2px rgba(16,24,40,.04), 0 6px 18px rgba(16,24,40,.05);
-  --lift: 0 40px 80px -40px rgba(16,24,40,.55);
-  --hero-glow: rgba(255,122,26,.24);
+  --accent-ink: #6A3FE6; --on-accent: #FFFFFF;
+  --bg: #F6F4FC; --solid: #FFFFFF; --inset: #F1EEFA;
+  --glass: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.72));
+  --line: rgba(40,20,90,.10); --line-strong: rgba(40,20,90,.16); --line-hover: rgba(40,20,90,.32);
+  --text: #120E1F; --text-2: #3A3352; --muted: #6B6485; --faint: #A49DBB;
+  --soft: rgba(var(--a-rgb), .13); --glow: rgba(var(--a-rgb), .24);
+  --top-bg: rgba(246,244,252,.8);
+  --shadow: 0 30px 70px rgba(40,20,90,.16);
+  --dots: rgba(110,80,220,.14);
+  --grad: linear-gradient(135deg, #8F6BFF, #6A3FE6 50%, #4B22C9);
+  --ok: #16A34A;
   color-scheme: light;
 }
+:root[data-theme="light"] .btn.hot { background: #6A3FE6; }
+
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }
-body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1rem/1.6 var(--body); -webkit-font-smoothing: antialiased; }
-img { max-width: 100%; height: auto; display: block; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--font); letter-spacing: -.005em; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
 a { color: inherit; }
-figure { margin: 0; }
-.wrap { width: 100%; max-width: 72rem; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
-h2 { font-size: clamp(1.9rem, 4vw, 2.85rem); font-weight: 800; }
-h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
-p { margin: 0; }
-.lead { color: var(--muted); font-size: 1.125rem; max-width: 40rem; text-wrap: pretty; }
-.eyebrow { font: 600 0.78rem/1 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--hot-ink); }
-.grad { background: linear-gradient(90deg, var(--hot), var(--hot-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.mono { font-family: var(--mono); }
+
+/* fundo: brilho violeta + pontinhos */
+.bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.bg i { position: absolute; display: block; }
+.bg .g1 { width: 76rem; height: 50rem; left: 50%; top: -26rem; margin-left: -38rem; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(var(--a-rgb), .30), rgba(var(--a-rgb), .08) 55%, transparent); }
+.bg .g2 { width: 56rem; height: 32rem; right: -18rem; bottom: -20rem; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(123,77,255,.16), transparent); }
+.bg .dots { inset: 0; background-image: radial-gradient(var(--dots) 1px, transparent 1.4px); background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 15%, transparent 75%); mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 15%, transparent 75%); }
+:root[data-theme="light"] .bg .g1 { background: radial-gradient(closest-side, rgba(var(--a-rgb), .24), rgba(var(--a-rgb), .07) 55%, transparent); }
+
+/* marca */
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 800; font-size: 19px; letter-spacing: -.04em; color: var(--text); }
+.brand .logo { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--grad); color: var(--on-accent); box-shadow: 0 6px 20px var(--glow), inset 0 1px 0 rgba(255,255,255,.35); }
+:root[data-theme="light"] .brand .logo { color: #fff; }
+.brand .logo svg { width: 14px; height: 14px; margin-left: 2px; }
+.brand b { font-weight: 800; color: var(--accent-ink); }
+
+/* botões em pílula */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--glass); color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: -.01em; white-space: nowrap; transition: transform .2s, border-color .2s, background .2s, box-shadow .2s; }
+.btn:hover { border-color: var(--line-hover); transform: translateY(-1px); }
+.btn.hot { background: var(--accent); border-color: transparent; color: var(--on-accent); box-shadow: 0 10px 30px rgba(var(--a-rgb), .32), inset 0 1px 0 rgba(255,255,255,.35); }
+.btn.hot:hover { box-shadow: 0 14px 40px rgba(var(--a-rgb), .45), inset 0 1px 0 rgba(255,255,255,.35); }
+.btn .arr { width: 26px; height: 26px; margin-right: -10px; border-radius: 50%; display: grid; place-items: center; background: rgba(19,11,43,.14); transition: transform .2s; }
+.btn:not(.hot) .arr { background: var(--soft); color: var(--accent-ink); }
+.btn:hover .arr { transform: translateX(2px); }
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn.sm { min-height: 40px; padding: 8px 16px; font-size: 14px; }
+
+/* etiquetas mono: "01 —— RECURSOS" */
+.eyebrow { display: inline-flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.eyebrow b { color: var(--accent-ink); font-weight: 600; }
+.eyebrow i { width: 44px; height: 1px; background: var(--line-strong); }
+.tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--glass); font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-2); }
+.tag .live { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px rgba(74,222,128,.16); animation: pulse 2.4s infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(74,222,128,0); } }
+
+/* títulos gigantes */
+.display { font-family: var(--display); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 800; text-transform: uppercase; letter-spacing: -.035em; line-height: .92; }
+.grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { color: var(--text-2); font-size: 18px; line-height: 1.6; }
+
+/* cartões de vidro */
+.card { position: relative; background: var(--glass); border: 1px solid var(--line); border-radius: 22px; box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+:root[data-theme="light"] .card { box-shadow: 0 1px 2px rgba(40,20,90,.05); }
 
 /* ---------- topo ---------- */
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
-.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--nav); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--line); }
-.nav .wrap { display: flex; align-items: center; gap: 1.25rem; height: 4rem; }
-.brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; font: 800 1.35rem/1 var(--display); letter-spacing: -0.02em; }
-.brand img { width: 2rem; height: 2rem; }
-.brand b { color: var(--hot); font-weight: 800; }
-.nav nav { display: flex; gap: 0.25rem; margin-left: auto; }
-.nav nav a { white-space: nowrap; text-decoration: none; color: var(--muted); font-weight: 500; font-size: 0.94rem; padding: 0.5rem 0.75rem; border-radius: 999px; transition: color .15s, background .15s; }
-.nav nav a:hover { color: var(--ink); background: var(--hot-soft); }
-.nav .cta { padding: 0.6rem 1.05rem; font-size: 0.95rem; }
-.tbtn { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; flex: none; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; box-shadow: var(--card-shadow); transition: color .15s, border-color .15s; }
-.tbtn:hover { color: var(--ink); border-color: var(--line-2); }
-.tbtn svg { width: 1.15rem; height: 1.15rem; }
-.tbtn .moon { display: none; }
-[data-theme="light"] .tbtn .sun { display: none; }
-[data-theme="light"] .tbtn .moon { display: block; }
-@media (max-width: 1020px) { .nav nav { display: none; } .tbtn { margin-left: auto; } }
+.nav { position: sticky; top: 0; z-index: 50; background: var(--top-bg); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 16px; height: 72px; }
+.nav .links { display: flex; gap: 2px; margin: 0 auto; padding: 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); }
+.nav .links a { padding: 8px 15px; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 500; color: var(--text-2); transition: background .2s, color .2s; }
+.nav .links a:hover { background: var(--soft); color: var(--text); }
+.nav .end { display: flex; align-items: center; gap: 10px; }
+.ibtn { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--glass); color: var(--text-2); transition: border-color .2s, color .2s; }
+.ibtn:hover { border-color: var(--line-hover); color: var(--text); }
+.ibtn svg { width: 18px; height: 18px; }
+.ibtn .sun { display: none; }
+:root[data-theme="light"] .ibtn .sun { display: block; }
+:root[data-theme="light"] .ibtn .moon { display: none; }
+.menu-btn { display: none; }
+.menu-btn .x { display: none; }
+.nav.open .menu-btn .x { display: block; }
+.nav.open .menu-btn .bars { display: none; }
+.drawer { display: none; }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.85rem 1.35rem; border-radius: 999px; font: 600 1rem/1 var(--body); text-decoration: none; border: 1px solid var(--line-2); background: var(--panel); color: var(--ink); cursor: pointer; box-shadow: var(--card-shadow); transition: transform .15s, border-color .15s, filter .15s, box-shadow .15s; }
-.btn:hover { transform: translateY(-1px); border-color: var(--muted); }
-.btn.hot { background: linear-gradient(90deg, var(--hot), var(--hot-2)); border-color: transparent; color: var(--on-hot); font-weight: 700; box-shadow: 0 12px 30px -12px var(--hot); }
-.btn.hot:hover { filter: brightness(1.06) saturate(1.05); }
-.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
-.btn svg { width: 1.1rem; height: 1.1rem; flex: none; }
+/* ---------- hero ---------- */
+.hero { position: relative; padding: 72px 0 40px; overflow-x: hidden; overflow-x: clip; }
+.hero .top { display: flex; flex-direction: column; align-items: flex-start; }
+.hero h1 { margin-top: 26px; font-size: clamp(36px, 7.6vw, 112px); }
+.hero h1 span { display: block; }
+.hero .row2 { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end; width: 100%; margin-top: 34px; }
+.hero .lead { max-width: 560px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* ---------- abertura ---------- */
-.hero { position: relative; overflow: hidden; padding-block: 4.75rem 0; text-align: center; }
-.hero::before { content: ""; position: absolute; inset: -8rem -10% auto; height: 46rem; background: radial-gradient(50% 50% at 50% 32%, var(--hero-glow), transparent 72%); pointer-events: none; }
-.hero .wrap { position: relative; display: grid; justify-items: center; }
-.hero .kick { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.5rem 0.9rem; border-radius: 999px; border: 1px solid var(--hot-line); background: var(--hot-soft); }
-.hero .kick i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--hot); box-shadow: 0 0 0 3px var(--hot-soft); }
-.hero h1 { font-size: clamp(2.7rem, 7.2vw, 5.25rem); font-weight: 800; margin-top: 1.5rem; letter-spacing: -0.035em; }
-.hero .lead { margin-top: 1.4rem; max-width: 43rem; }
-.hero .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 2rem; }
-.hero .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; margin-top: 1.6rem; color: var(--muted); font-size: 0.9rem; }
-.hero .chips span { display: inline-flex; align-items: center; gap: 0.45rem; }
-.hero .chips i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 3px var(--live-soft); }
+.stage { position: relative; margin-top: 64px; }
+.stage .orb { position: absolute; left: 50%; top: 46%; width: min(980px, 100%); aspect-ratio: 1.8; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(var(--a-rgb), .42), rgba(123,77,255,.14) 55%, transparent 72%); filter: blur(10px); pointer-events: none; }
+.stage .orb::after { content: ""; position: absolute; inset: -18%; background-image: radial-gradient(var(--dots) 1px, transparent 1.4px); background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 75%); mask-image: radial-gradient(closest-side, #000 30%, transparent 75%); }
+.screen { position: relative; max-width: 1040px; margin: 0 auto; padding: 10px; border-radius: 26px; border: 1px solid var(--line-strong); background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); box-shadow: var(--shadow), 0 0 0 1px rgba(0,0,0,.2); }
+.screen .bar { display: flex; align-items: center; gap: 7px; padding: 4px 8px 12px; }
+.screen .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
+.screen .bar span { margin-left: auto; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+.screen img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; }
+.float { position: absolute; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--line-strong);
+  background: rgba(16,13,26,.72); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+:root[data-theme="light"] .float { background: rgba(255,255,255,.86); box-shadow: 0 20px 50px rgba(40,20,90,.16); }
+.float .fi { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 12px; background: var(--soft); color: var(--accent-ink); }
+.float .fi svg { width: 19px; height: 19px; }
+.float small { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.float strong { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.float.f1 { left: -10px; top: 16%; animation: bob 7s ease-in-out infinite; }
+.float.f2 { right: -14px; top: 38%; animation: bob 8s ease-in-out -2s infinite; }
+.float.f3 { left: 8%; bottom: -28px; animation: bob 9s ease-in-out -4s infinite; }
+.qs { display: flex; gap: 4px; margin-top: 6px; }
+.qs span { padding: 2px 7px; border-radius: 6px; font-family: var(--mono); font-size: 10.5px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); }
+.qs span.on { color: var(--on-accent); background: var(--accent); border-color: transparent; }
+:root[data-theme="light"] .qs span.on { background: #6A3FE6; color: #fff; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
 
-/* TV com a tela real do app */
-.tv { position: relative; width: min(100%, 62rem); margin-top: 3.5rem; }
-.tv .screen { border-radius: 1.1rem; padding: 0.55rem; background: linear-gradient(180deg, #2B2E37, #121318); box-shadow: var(--lift), 0 0 0 1px #363A45; }
-.tv .screen img { border-radius: 0.6rem; aspect-ratio: 16 / 9; width: 100%; object-fit: cover; }
-.tv .stand { width: 26%; height: 0.8rem; margin: 0 auto; background: linear-gradient(180deg, #22252D, #101116); border-radius: 0 0 0.7rem 0.7rem; }
-.tv .glow { position: absolute; inset: 10% 4% 6%; background: linear-gradient(90deg, var(--hot), var(--hot-2)); filter: blur(80px); opacity: 0.28; z-index: -1; }
+.note { display: flex; gap: 14px; align-items: flex-start; max-width: 820px; margin: 72px auto 0; padding: 18px 20px; border-radius: 18px; border: 1px solid var(--line); background: var(--glass); color: var(--text-2); font-size: 14.5px; }
+.note svg { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--accent-ink); }
+.note strong { color: var(--text); }
 
-/* aviso: o app é só o reprodutor */
-.note { display: flex; gap: 0.7rem; align-items: flex-start; text-align: left; max-width: 46rem; margin: 2.75rem auto 0; padding: 0.9rem 1.1rem; border: 1px solid var(--line); border-radius: 0.9rem; background: var(--panel); color: var(--muted); font-size: 0.9rem; box-shadow: var(--card-shadow); }
-.note svg { flex: none; margin-top: 2px; color: var(--hot); }
-.note strong { color: var(--ink); }
+/* faixa de números */
+.strip { margin-top: 72px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.strip > div { padding: 28px 24px; border-left: 1px solid var(--line); }
+.strip > div:first-child { border-left: 0; padding-left: 0; }
+.strip small { display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.strip strong { display: block; margin-top: 10px; font-family: var(--display); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 800; font-size: clamp(20px, 2.3vw, 32px); letter-spacing: -.04em; line-height: 1.05; text-transform: uppercase; }
+.strip span { display: block; margin-top: 8px; color: var(--muted); font-size: 13.5px; }
 
-section.block { padding-block: 6rem; }
-.head { display: grid; gap: 0.9rem; margin-bottom: 3rem; }
-.head.mid { justify-items: center; text-align: center; }
+/* ---------- seções ---------- */
+.sec { position: relative; padding: 120px 0 0; }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: end; margin-bottom: 56px; }
+.sec-head h2 { margin-top: 22px; font-size: clamp(30px, 4.3vw, 62px); }
+.sec-head .lead { max-width: 460px; font-size: 17px; }
+.sec-head .side { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
 
-/* ---------- telas do app, uma por bloco ---------- */
-.show { display: grid; gap: 5rem; }
-.feat { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; }
-.feat:nth-child(even) .pic { order: 2; }
-.feat .pic { position: relative; }
-.feat .pic img { border-radius: 0.9rem; border: 1px solid var(--line-2); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; box-shadow: var(--lift); }
-.feat .txt { display: grid; gap: 0.9rem; align-content: start; }
-.feat h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
-.feat p { color: var(--muted); }
-.ticks { list-style: none; margin: 0.35rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
-.ticks li { display: flex; gap: 0.65rem; align-items: flex-start; font-size: 0.97rem; }
-.ticks li::before { content: ""; flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.15rem; border-radius: 50%; background: var(--hot-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF7A1A' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center / 0.8rem no-repeat; }
-@media (max-width: 860px) { .show { gap: 3.5rem; } .feat { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .feat:nth-child(even) .pic { order: 0; } }
+/* recursos: vitrine com abas */
+.show { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; align-items: start; }
+.tabs { display: flex; flex-direction: column; gap: 10px; }
+.tab { padding: 0; border-radius: 20px; border: 1px solid var(--line); background: transparent; transition: background .25s, border-color .25s; }
+.tab:hover { border-color: var(--line-strong); }
+.tab .th { display: flex; align-items: center; gap: 16px; width: 100%; padding: 22px 24px; text-align: left; border: 0; background: none; border-radius: 20px; }
+.tab .tb > div { padding: 0 24px; }
+.tab.on .tb > div { padding-bottom: 22px; }
+.tab .n { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--muted); }
+.tab h3 { font-family: var(--display); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 800; font-size: 21px; letter-spacing: -.035em; text-transform: uppercase; line-height: 1.05; }
+.tab .chev { margin-left: auto; width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-strong); color: var(--muted); transition: transform .3s, background .3s, color .3s; }
+.tab .chev svg { width: 14px; height: 14px; }
+.tab .tb { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+.tab .tb > div { overflow: hidden; }
+.tab p { margin-top: 14px; color: var(--text-2); font-size: 15px; }
+.tab .mini { display: none; margin-top: 16px; border-radius: 14px; border: 1px solid var(--line); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; height: auto; }
+.ticks { display: grid; gap: 9px; margin-top: 16px; }
+.ticks li { position: relative; padding-left: 28px; color: var(--text-2); font-size: 14.5px; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239D7BFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center / 11px no-repeat; }
+.tab.on { background: var(--glass); border-color: var(--line-strong); }
+.tab.on .n { color: var(--accent-ink); }
+.tab.on .chev { transform: rotate(90deg); background: var(--accent); color: var(--on-accent); border-color: transparent; }
+:root[data-theme="light"] .tab.on .chev { background: #6A3FE6; color: #fff; }
+.tab.on .tb { grid-template-rows: 1fr; }
+html:not(.js) .tab .tb { grid-template-rows: 1fr; }
+.view { position: sticky; top: 100px; }
+.view .screen { padding: 8px; }
+.view .pics { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: var(--inset); }
+.view .pics img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; opacity: 0; transform: scale(1.02); transition: opacity .45s, transform .6s; }
+.view .pics img.on { opacity: 1; transform: none; }
+.view .cap { display: flex; justify-content: space-between; gap: 12px; padding: 12px 8px 4px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
-/* ---------- vantagens ---------- */
-.perks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 5rem; }
-.perk { background: var(--panel); border: 1px solid var(--line); border-radius: 1.1rem; padding: 1.6rem; display: grid; gap: 0.55rem; align-content: start; min-width: 0; box-shadow: var(--card-shadow); transition: border-color .2s, transform .2s; }
-.perk:hover { border-color: var(--hot-line); transform: translateY(-2px); }
-.perk .ico { width: 2.6rem; height: 2.6rem; border-radius: 0.75rem; display: grid; place-items: center; background: var(--hot-soft); color: var(--hot); margin-bottom: 0.5rem; }
-.perk .ico svg { width: 1.3rem; height: 1.3rem; }
-.perk p { color: var(--muted); font-size: 0.95rem; }
-.q { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
-.q span { font: 600 0.72rem/1 var(--body); padding: 0.38rem 0.55rem; border-radius: 0.4rem; border: 1px solid var(--line-2); color: var(--muted); }
-.q span.on { border-color: var(--hot); color: var(--on-hot); background: var(--hot); }
-@media (max-width: 900px) { .perks { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 3.5rem; } }
-@media (max-width: 560px) { .perks { grid-template-columns: minmax(0, 1fr); } }
+/* recursos: grade de cartões */
+.bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.perk { padding: 28px; overflow: hidden; transition: border-color .25s, transform .25s; }
+.perk:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.perk .ph { display: flex; align-items: center; justify-content: space-between; }
+.perk .ico { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: var(--soft); color: var(--accent-ink); border: 1px solid rgba(var(--a-rgb), .22); }
+.perk .ico svg { width: 21px; height: 21px; }
+.perk .n { font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; color: var(--faint); }
+.perk h3 { margin-top: 26px; font-family: var(--display); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 800; font-size: 19px; letter-spacing: -.03em; text-transform: uppercase; line-height: 1.1; }
+.perk p { margin-top: 10px; color: var(--text-2); font-size: 14.5px; }
+.perk.wide { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.perk.wide h3 { margin-top: 22px; }
+.perk.span2 { grid-column: span 2; }
+.qbig { display: grid; gap: 8px; }
+.qbig div { display: flex; align-items: center; justify-content: space-between; padding: 11px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--inset); font-family: var(--mono); font-size: 13px; letter-spacing: .08em; color: var(--muted); }
+.qbig div.on { border-color: rgba(var(--a-rgb), .5); background: var(--soft); color: var(--text); }
+.qbig div.on::after { content: "● tocando"; color: var(--accent-ink); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.devs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.devs span { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 12.5px; color: var(--text-2); }
 
-/* ---------- baixar ---------- */
-.band { background: var(--band); border-block: 1px solid var(--line); }
-.ver { display: inline-flex; align-items: center; gap: 0.5rem; justify-self: start; padding: 0.45rem 0.8rem; border-radius: 999px; background: var(--live-soft); color: var(--live); font: 600 0.85rem/1.2 var(--body); }
-.ver i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: currentColor; flex: none; }
-.head.mid .ver { justify-self: center; }
-.devices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.dev { border: 1px solid var(--line); border-radius: 1.1rem; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.8rem; background: var(--panel); min-width: 0; box-shadow: var(--card-shadow); transition: border-color .2s, transform .2s; }
-.dev:hover { border-color: var(--hot-line); transform: translateY(-2px); }
-.dev .top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-.dev .di { width: 2.9rem; height: 2.9rem; border-radius: 0.8rem; display: grid; place-items: center; background: var(--hot-soft); color: var(--hot); flex: none; }
-.dev .di svg { width: 1.45rem; height: 1.45rem; }
-.dev h3 { margin-top: 0.35rem; }
-.dev p { color: var(--muted); font-size: 0.93rem; }
-.dev .go { margin-top: auto; padding-top: 0.5rem; display: grid; }
-.code { display: flex; align-items: center; gap: 0.5rem; border: 1px dashed var(--hot-line); background: var(--hot-soft); border-radius: 999px; padding: 0.4rem 0.4rem 0.4rem 1.1rem; font: 600 0.98rem/1.2 ui-monospace, "Cascadia Code", Consolas, monospace; min-width: 0; }
-.code span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.code button { flex: none; border: 0; background: var(--ink); color: var(--ground); font: 600 0.82rem/1 var(--body); padding: 0.62rem 0.9rem; border-radius: 999px; cursor: pointer; }
-.tag { font: 600 0.7rem/1 var(--body); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.4rem 0.6rem; border-radius: 999px; background: var(--live-soft); color: var(--live); white-space: nowrap; }
-.tag.help { background: var(--hot-soft); color: var(--hot-ink); }
-@media (max-width: 900px) { .devices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .devices { grid-template-columns: minmax(0, 1fr); } }
+/* baixar */
+.ver { display: inline-flex; align-items: center; gap: 10px; }
+.downloads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.dev { display: flex; flex-direction: column; padding: 26px; min-height: 300px; transition: border-color .25s, transform .25s; }
+.dev:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.dev .dt { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dev .di { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 16px; background: var(--inset); border: 1px solid var(--line-strong); color: var(--text); }
+.dev .di svg { width: 24px; height: 24px; }
+.dev .k { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); }
+.dev .k.help { color: var(--muted); }
+.dev h3 { margin-top: 26px; font-family: var(--display); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 800; font-size: 20px; letter-spacing: -.03em; text-transform: uppercase; line-height: 1.1; }
+.dev p { margin-top: 10px; color: var(--text-2); font-size: 14.5px; }
+.dev .go { margin-top: auto; padding-top: 22px; }
+.dev .go .btn { width: 100%; }
+.dev.main { background: linear-gradient(180deg, rgba(var(--a-rgb), .12), rgba(var(--a-rgb), .03)); border-color: rgba(var(--a-rgb), .28); }
+.code { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 18px; border-radius: 999px; border: 1px dashed rgba(var(--a-rgb), .5); background: var(--inset); }
+.code span { flex: 1; min-width: 0; font-family: var(--mono); font-size: 16px; font-weight: 600; letter-spacing: .02em; color: var(--text); overflow-wrap: anywhere; }
+.code button { flex: none; min-height: 38px; padding: 6px 16px; border-radius: 999px; border: 0; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 13.5px; }
+:root[data-theme="light"] .code button { background: #6A3FE6; color: #fff; }
 
-/* ---------- como ativar ---------- */
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; counter-reset: s; }
-.steps li { counter-increment: s; position: relative; display: grid; gap: 0.55rem; align-content: start; min-width: 0; }
-.steps li::before { content: counter(s); width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(135deg, var(--hot), var(--hot-2)); color: var(--on-hot); font: 800 1.15rem/1 var(--display); margin-bottom: 0.6rem; box-shadow: 0 10px 24px -10px var(--hot); position: relative; z-index: 1; }
-.steps li::after { content: ""; position: absolute; top: 1.375rem; left: 3.5rem; right: -0.75rem; height: 2px; background: linear-gradient(90deg, var(--hot-line), var(--line)); }
-.steps li:last-child::after { display: none; }
-.steps p { color: var(--muted); font-size: 0.95rem; }
-.mac { margin-top: 0.4rem; font: 600 0.85rem/1.5 ui-monospace, Consolas, monospace; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.65rem 0.8rem; box-shadow: var(--card-shadow); }
-.mac small { display: block; color: var(--muted); font: 600 0.66rem/1.4 var(--body); letter-spacing: 0.1em; }
-@media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; } .steps li::after { display: none; } }
-@media (max-width: 520px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+/* como ativar: linha do tempo */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
+.steps li { position: relative; padding: 26px; }
+.steps .sn { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.steps .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--accent); background: var(--bg); box-shadow: 0 0 0 5px var(--soft); }
+.steps li:last-child .dot { background: var(--accent); }
+.steps .big { display: block; margin-top: 26px; font-family: var(--display); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 900; font-size: 64px; line-height: .8; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1.2px rgba(var(--a-rgb), .55); }
+.steps h3 { margin-top: 20px; font-family: var(--display); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 800; font-size: 20px; letter-spacing: -.03em; text-transform: uppercase; }
+.steps p { margin-top: 8px; color: var(--text-2); font-size: 14.5px; }
+.rail { position: relative; height: 1px; margin: 0 26px 18px; background: linear-gradient(90deg, var(--accent), rgba(var(--a-rgb), .1)); }
+.mac { margin-top: 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--inset); font-family: var(--mono); font-size: 14px; font-weight: 600; letter-spacing: .04em; color: var(--text); line-height: 1.45; overflow-wrap: anywhere; }
+.mac small { display: block; font-size: 10px; letter-spacing: .14em; font-weight: 500; color: var(--muted); }
+.mac small + span + small { margin-top: 8px; }
+.mac span { display: block; }
 
-/* ---------- revenda + suporte ---------- */
-.duo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.25rem; }
-.card { border: 1px solid var(--line); border-radius: 1.25rem; padding: 2.25rem; display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; background: var(--panel); box-shadow: var(--card-shadow); }
-.card.warm { border-color: var(--hot-line); background: radial-gradient(120% 120% at 0% 0%, var(--hot-soft), transparent 62%), var(--panel); }
-.card h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); }
-.card .row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: auto; padding-top: 0.75rem; }
-.support { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.4rem; align-items: center; }
-.support img { width: 8.5rem; height: 8.5rem; border-radius: 0.9rem; background: #fff; padding: 0.45rem; border: 1px solid var(--line); }
-.phone { font: 800 1.6rem/1.2 var(--display); letter-spacing: -0.01em; }
-.support p + p { color: var(--muted); margin-top: 0.4rem; }
-@media (max-width: 860px) { .duo { grid-template-columns: minmax(0, 1fr); } .card { padding: 1.6rem; } }
-@media (max-width: 420px) { .support { grid-template-columns: minmax(0, 1fr); } }
+/* revenda + suporte */
+.duo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; }
+.sell { padding: 44px; overflow: hidden; }
+.sell::before { content: ""; position: absolute; right: -180px; top: -180px; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--a-rgb), .34), transparent); pointer-events: none; }
+.sell::after { content: ""; position: absolute; right: -60px; top: -60px; width: 340px; height: 340px; background-image: radial-gradient(var(--dots) 1px, transparent 1.4px); background-size: 16px 16px;
+  -webkit-mask-image: radial-gradient(closest-side, #000 20%, transparent 80%); mask-image: radial-gradient(closest-side, #000 20%, transparent 80%); pointer-events: none; }
+.sell > * { position: relative; z-index: 1; }
+.sell h2, .help h2 { margin-top: 22px; font-size: clamp(28px, 3.6vw, 46px); }
+.sell .ticks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; margin-top: 28px; }
+.sell .actions, .help .actions { margin-top: 32px; }
+.help { padding: 44px; display: flex; flex-direction: column; }
+.support { display: flex; gap: 20px; align-items: center; margin-top: 28px; }
+.support .qr { flex: none; padding: 10px; border-radius: 18px; background: #fff; }
+.support .qr img { width: 112px; height: 112px; }
+.support .phone { margin-top: 0; font-family: var(--display); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 800; font-size: clamp(20px, 2.1vw, 26px); letter-spacing: -.03em; white-space: nowrap; }
+.support p { margin-top: 6px; color: var(--text-2); font-size: 14.5px; }
+.help .actions { margin-top: auto; padding-top: 32px; }
 
-/* ---------- rodapé ---------- */
-footer { border-top: 1px solid var(--line); background: var(--band); }
-footer .cols { padding-block: 3rem 2rem; display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)); gap: 2rem; }
-footer .about p { color: var(--muted); font-size: 0.92rem; max-width: 26rem; margin-top: 0.9rem; }
-footer h4 { margin: 0 0 0.9rem; font: 600 0.75rem/1 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
-footer ul a { text-decoration: none; color: var(--ink); font-size: 0.95rem; }
-footer ul a:hover { color: var(--hot-ink); }
-footer .fine { border-top: 1px solid var(--line); padding-block: 1.25rem; color: var(--muted); font-size: 0.82rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; }
-@media (max-width: 720px) { footer .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } footer .about { grid-column: 1 / -1; } }
+/* chamada final */
+.cta { position: relative; margin-top: 120px; padding: 88px 24px; text-align: center; overflow: hidden; border-radius: 32px; }
+.cta::before { content: ""; position: absolute; left: 50%; bottom: -320px; width: 900px; height: 560px; margin-left: -450px; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--a-rgb), .45), rgba(123,77,255,.12) 60%, transparent); pointer-events: none; }
+.cta::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(var(--dots) 1px, transparent 1.4px); background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 100%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse 60% 70% at 50% 100%, #000 10%, transparent 70%); pointer-events: none; }
+.cta > * { position: relative; z-index: 1; }
+.cta h2 { margin: 22px auto 0; font-size: clamp(34px, 6.4vw, 92px); }
+.cta .lead { max-width: 520px; margin: 22px auto 0; }
+.cta .actions { justify-content: center; margin-top: 34px; }
 
-/* aviso de "copiado": some de verdade quando não está em uso */
-.toast { position: fixed; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(1rem); background: var(--ink); color: var(--ground); font-weight: 600; padding: 0.7rem 1.1rem; border-radius: 999px; opacity: 0; visibility: hidden; pointer-events: none; transition: transform .25s, opacity .25s, visibility .25s; z-index: 20; box-shadow: var(--lift); }
-.toast.on { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; }
+/* rodapé */
+footer { margin-top: 120px; border-top: 1px solid var(--line); overflow: hidden; }
+footer .cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 40px; padding-top: 64px; }
+footer .about p { margin-top: 18px; max-width: 380px; color: var(--muted); font-size: 14.5px; }
+footer h4 { font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+footer ul { display: grid; gap: 10px; margin-top: 18px; }
+footer ul a { text-decoration: none; color: var(--text-2); font-size: 15px; }
+footer ul a:hover { color: var(--accent-ink); }
+.word { margin-top: 56px; font-family: var(--display); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 900; font-size: clamp(42px, 13vw, 188px); line-height: .8; letter-spacing: -.055em; text-align: center; white-space: nowrap;
+  background: linear-gradient(180deg, rgba(var(--a-rgb), .34), rgba(var(--a-rgb), 0) 92%); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; }
+footer .fine { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; padding-bottom: max(28px, env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 
-/* entrada suave dos blocos ao rolar (só com JavaScript ligado) */
-.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+/* aviso de copiado */
+.toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom, 0px)); z-index: 90; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 12px 20px; border-radius: 999px; background: var(--solid); border: 1px solid var(--line-strong); box-shadow: var(--shadow); font-weight: 600; font-size: 14px; transition: opacity .25s, transform .25s; max-width: calc(100vw - 32px); }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* aparecer ao rolar */
+.js .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
 .js .rv.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; } }
 
-/* celular: topo enxuto e menos espaço entre os blocos */
-.btn { white-space: nowrap; }
-@media (max-width: 700px) {
-  section.block { padding-block: 4rem; }
-  .hero { padding-top: 3rem; }
-  .tv { margin-top: 2.5rem; }
-  .head { margin-bottom: 2.25rem; }
+/* ---------- telas menores ---------- */
+@media (max-width: 1120px) {
+  .nav .links { display: none; }
+  .menu-btn { display: grid; }
+  .nav .end { margin-left: auto; }
+  .drawer { position: absolute; left: 0; right: 0; top: 100%; padding: 12px 20px 22px; background: var(--top-bg); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
+  .nav.open .drawer { display: grid; gap: 4px; }
+  .drawer a { display: flex; align-items: center; gap: 14px; padding: 14px 6px; text-decoration: none; font-family: var(--display); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 800; font-size: 20px; letter-spacing: -.03em; text-transform: uppercase; border-bottom: 1px solid var(--line); }
+  .drawer a small { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--accent-ink); font-weight: 500; }
+  .drawer .btn { margin-top: 14px; }
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; }
+  .perk.span2 { grid-column: auto; }
+  .downloads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rail { display: none; }
+  .duo { grid-template-columns: minmax(0, 1fr); }
+  .float.f2 { right: 0; }
+  .float.f1 { left: 0; }
 }
-@media (max-width: 440px) {
-  .nav .wrap { gap: 0.6rem; }
-  .brand { font-size: 1.2rem; gap: 0.45rem; }
-  .brand img { width: 1.75rem; height: 1.75rem; }
-  .nav .cta { padding: 0.6rem 0.9rem; font-size: 0.9rem; }
-  .hero .actions .btn { flex: 1 1 auto; }
+@media (max-width: 900px) {
+  .hero { padding-top: 48px; }
+  .hero .row2 { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .sec { padding-top: 96px; }
+  .sec-head { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-bottom: 40px; }
+  .show { grid-template-columns: minmax(0, 1fr); }
+  .view { display: none; }
+  .tab .mini { display: block; }
+  .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .strip > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .stage { margin-top: 48px; }
+  .float { position: static; animation: none; }
+  .floats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  footer .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  footer .about { grid-column: 1 / -1; }
 }
-@media (max-width: 350px) { .nav .cta { display: none; } }
+@media (max-width: 720px) {
+  body { font-size: 15px; }
+  .nav .wrap { height: 64px; }
+  .nav .cta-top { display: none; }
+  .lead { font-size: 16.5px; }
+  .floats { grid-template-columns: minmax(0, 1fr); }
+  .bento, .downloads, .steps { grid-template-columns: minmax(0, 1fr); }
+  .perk.wide, .perk.span2 { grid-column: auto; }
+  .perk.wide { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .dev { min-height: 0; }
+  .sell, .help { padding: 28px 22px; }
+  .sell .ticks { grid-template-columns: minmax(0, 1fr); }
+  .support { flex-direction: column; align-items: flex-start; }
+  .cta { padding: 64px 20px; border-radius: 24px; margin-top: 96px; }
+  .actions .btn { flex: 1 1 auto; }
+  .screen { padding: 6px; border-radius: 18px; }
+  .screen img, .view .pics { border-radius: 12px; }
+  .screen .bar { padding: 2px 6px 8px; }
+  .tab .th { padding: 18px; }
+  .tab .tb > div { padding: 0 18px; }
+  .tab.on .tb > div { padding-bottom: 18px; }
+  .tab h3 { font-size: 18px; }
+  .steps .big { font-size: 52px; }
+}
+@media (max-width: 400px) {
+  .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .brand { font-size: 17px; }
+  .strip > div { padding: 22px 12px; }
+  .strip > div:nth-child(odd) { padding-left: 0; }
+  .eyebrow i { width: 24px; }
+  .code span { font-size: 14.5px; }
+  footer .cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+  .js .rv { opacity: 1; transform: none; }
+}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="dots"></i></div>
 
-<header class="nav">
+<header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#inicio"><img src="img/mascot.svg" alt=""><span>Ativa<b>Plays</b></span></a>
-    <nav aria-label="Seções">
+    <a class="brand" href="#inicio" aria-label="AtivaPlays, início"><span class="logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span><span>ativa<b>plays</b></span></a>
+    <nav class="links" aria-label="Seções">
       <a href="#recursos">Recursos</a>
       <a href="#baixar">Baixar</a>
       <a href="#ativar">Como ativar</a>
       <a href="#revenda">Seja revendedor</a>
       <a href="#suporte">Suporte</a>
     </nav>
-    <button class="tbtn" type="button" id="tema" aria-label="Trocar entre modo claro e escuro" title="Modo claro / escuro">
-      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
-      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
-    </button>
-    <a class="btn hot cta" href="#baixar">Baixar agora</a>
+    <div class="end">
+      <button class="ibtn" type="button" id="tema" aria-label="Trocar entre modo claro e escuro" title="Modo claro / escuro">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="btn hot sm cta-top" href="#baixar">Baixar o app <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <button class="ibtn menu-btn" type="button" id="menu" aria-label="Abrir o menu" aria-expanded="false" aria-controls="drawer">
+        <svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
   </div>
+  <nav class="drawer" id="drawer" aria-label="Menu">
+    <a href="#recursos"><small>01</small>Recursos</a>
+    <a href="#baixar"><small>02</small>Baixar</a>
+    <a href="#ativar"><small>03</small>Como ativar</a>
+    <a href="#revenda"><small>04</small>Seja revendedor</a>
+    <a href="#suporte"><small>05</small>Suporte</a>
+    <a class="btn hot" href="#baixar">Baixar o app <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  </nav>
 </header>
 
 <main id="inicio">
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow kick"><i></i>Player de TV, filmes e séries</p>
-      <h1>Sua lista na TV, <span class="grad">do jeito certo.</span></h1>
-      <p class="lead">O AtivaPlays organiza seus canais, filmes e séries numa tela de cinema, feita para o controle remoto: destaque em tela cheia, player completo, perfil infantil e abertura na hora.</p>
-      <div class="actions">
-        <a class="btn hot" href="#baixar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-          Baixar o app
-        </a>
-        <a class="btn" href="#ativar">Como ativar</a>
+      <div class="top">
+        <span class="tag"><i class="live"></i>Player de TV, filmes e séries</span>
+        <h1 class="display"><span>Sua lista na TV,</span> <span class="grad">do jeito certo.</span></h1>
+        <div class="row2">
+          <p class="lead">O AtivaPlays organiza seus canais, filmes e séries numa tela de cinema, feita para o controle remoto: destaque em tela cheia, player completo, perfil infantil e abertura na hora.</p>
+          <div class="actions">
+            <a class="btn hot" href="#baixar">Baixar o app <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            <a class="btn" href="#ativar">Como ativar</a>
+          </div>
+        </div>
       </div>
-      <div class="chips">
-        <span><i></i>Android TV e Google TV</span>
-        <span><i></i>Samsung e LG</span>
-        <span><i></i>Celular, tablet e PC</span>
+
+      <div class="stage">
+        <div class="orb" aria-hidden="true"></div>
+        <div class="screen">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>ativaplays · início</span></div>
+          <img src="img/app-home.jpg" alt="Tela de filmes do AtivaPlays com o filme em destaque de ponta a ponta e fileiras de capas" width="1920" height="1080">
+        </div>
+        <div class="floats">
+          <div class="float f1">
+            <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="m10 9 5 2.5-5 2.5z"/><path d="M8 21h8"/></svg></span>
+            <div><small>Ao vivo</small><strong>Lista de canais dentro do player</strong></div>
+          </div>
+          <div class="float f2">
+            <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h6"/></svg></span>
+            <div><small>Qualidade</small><strong>Escolha no próprio player</strong><div class="qs" aria-hidden="true"><span>SD</span><span>HD</span><span class="on">FHD</span><span>4K</span></div></div>
+          </div>
+          <div class="float f3">
+            <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M16 14.6a5 5 0 0 1 5.5 5.4"/></svg></span>
+            <div><small>Perfis</small><strong>Um para cada pessoa, com KIDS</strong></div>
+          </div>
+        </div>
       </div>
-      <div class="tv" aria-label="Tela inicial do AtivaPlays numa TV">
-        <div class="glow"></div>
-        <div class="screen"><img src="img/app-home.jpg" alt="Tela de filmes do AtivaPlays com o filme em destaque de ponta a ponta e fileiras de capas" width="1920" height="1080"></div>
-        <div class="stand"></div>
-      </div>
+
       <div class="note">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.5"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.5"/></svg>
         <p><strong>O AtivaPlays é um aplicativo reprodutor.</strong> Ele toca a lista que você já tem (Xtream ou M3U), cadastrada pelo seu revendedor. Use somente listas que você tem direito de assistir.</p>
+      </div>
+
+      <div class="strip">
+        <div><small>Telas</small><strong>9 tipos</strong><span>TV, TV Box, celular e PC</span></div>
+        <div><small>Listas</small><strong>Xtream · M3U</strong><span>com DNS reserva</span></div>
+        <div><small>Planos</small><strong>1 a 12 meses</strong><span>ativação pelo revendedor</span></div>
+        <div><small>Suporte</small><strong>WhatsApp</strong><span>gente de verdade</span></div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="recursos">
+  <section class="sec" id="recursos">
     <div class="wrap">
-      <div class="head mid rv">
-        <p class="eyebrow">Recursos</p>
-        <h2>Feito para quem assiste no sofá</h2>
+      <div class="sec-head rv">
+        <div>
+          <p class="eyebrow"><b>01</b><i></i>Recursos</p>
+          <h2 class="display">Feito para quem assiste <span class="grad">no sofá</span></h2>
+        </div>
         <p class="lead">Tudo pensado para o controle remoto: poucos cliques, letras grandes e a imagem começando rápido.</p>
       </div>
 
-      <div class="show">
-        <article class="feat rv">
-          <figure class="pic"><img src="img/app-live.jpg" alt="Central de canais do AtivaPlays com pastas, lista de canais e prévia" width="1920" height="1080" loading="lazy"></figure>
-          <div class="txt">
-            <p class="eyebrow">TV ao vivo</p>
-            <h3>TV ao vivo de verdade</h3>
-            <p>Pastas à esquerda, com Favoritos e Vistos por último, canais no meio com o que está passando e a prévia ao lado.</p>
-            <ul class="ticks">
-              <li>Lista de canais dentro do player</li>
-              <li>Número do canal pelo controle; o 0 volta ao anterior</li>
-              <li>A TV lembra a pasta onde você estava</li>
-            </ul>
+      <div class="show rv">
+        <div class="tabs">
+          <div class="tab on" data-pic="0">
+            <button class="th" type="button" aria-expanded="true"><span class="n">01</span><h3>TV ao vivo de verdade</h3><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
+            <div class="tb"><div>
+              <p>Pastas à esquerda, com Favoritos e Vistos por último, canais no meio com o que está passando e a prévia ao lado.</p>
+              <ul class="ticks">
+                <li>Lista de canais dentro do player</li>
+                <li>Número do canal pelo controle; o 0 volta ao anterior</li>
+                <li>A TV lembra a pasta onde você estava</li>
+              </ul>
+              <img class="mini" src="img/app-live.jpg" alt="Central de canais do AtivaPlays com pastas, lista de canais e prévia" width="1920" height="1080" loading="lazy">
+            </div></div>
           </div>
-        </article>
-        <article class="feat rv">
-          <figure class="pic"><img src="img/app-movies.jpg" alt="Ficha do filme no AtivaPlays com nota, duração, elenco e Mais como este" width="1920" height="1080" loading="lazy"></figure>
-          <div class="txt">
-            <p class="eyebrow">Filmes</p>
-            <h3>Visual de cinema</h3>
-            <p>Destaque de ponta a ponta com a imagem do filme e selo de lançamento nas novidades.</p>
-            <ul class="ticks">
-              <li>Nota, duração e "termina às" na ficha</li>
-              <li>Elenco do filme</li>
-              <li>Fileira "Mais como este"</li>
-            </ul>
+          <div class="tab" data-pic="1">
+            <button class="th" type="button" aria-expanded="false"><span class="n">02</span><h3>Visual de cinema</h3><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
+            <div class="tb"><div>
+              <p>Destaque de ponta a ponta com a imagem do filme e selo de lançamento nas novidades.</p>
+              <ul class="ticks">
+                <li>Nota, duração e "termina às" na ficha</li>
+                <li>Elenco do filme</li>
+                <li>Fileira "Mais como este"</li>
+              </ul>
+              <img class="mini" src="img/app-movies.jpg" alt="Ficha do filme no AtivaPlays com nota, duração, elenco e Mais como este" width="1920" height="1080" loading="lazy">
+            </div></div>
           </div>
-        </article>
-        <article class="feat rv">
-          <figure class="pic"><img src="img/app-serie.jpg" alt="Série no AtivaPlays com temporadas e episódios com imagem e resumo" width="1920" height="1080" loading="lazy"></figure>
-          <div class="txt">
-            <p class="eyebrow">Séries</p>
-            <h3>Continue de onde parou</h3>
-            <p>A série abre na temporada onde você parou, com imagem e resumo de cada episódio.</p>
-            <ul class="ticks">
-              <li>Próximo episódio com contagem</li>
-              <li>Pular abertura</li>
-              <li>Episódios com imagem e marca de assistido</li>
-            </ul>
+          <div class="tab" data-pic="2">
+            <button class="th" type="button" aria-expanded="false"><span class="n">03</span><h3>Continue de onde parou</h3><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
+            <div class="tb"><div>
+              <p>A série abre na temporada onde você parou, com imagem e resumo de cada episódio.</p>
+              <ul class="ticks">
+                <li>Próximo episódio com contagem</li>
+                <li>Pular abertura</li>
+                <li>Episódios com imagem e marca de assistido</li>
+              </ul>
+              <img class="mini" src="img/app-serie.jpg" alt="Série no AtivaPlays com temporadas e episódios com imagem e resumo" width="1920" height="1080" loading="lazy">
+            </div></div>
           </div>
-        </article>
-        <article class="feat rv">
-          <figure class="pic"><img src="img/app-perfis.jpg" alt="Tela de perfis do AtivaPlays com perfil infantil" width="1920" height="1080" loading="lazy"></figure>
-          <div class="txt">
-            <p class="eyebrow">Perfis</p>
-            <h3>Um perfil para cada pessoa</h3>
-            <p>Um perfil para cada pessoa da casa, cada um com a sua cor.</p>
-            <ul class="ticks">
-              <li>Perfil KIDS só com desenhos e filmes para crianças</li>
-              <li>Qualquer perfil pode ter senha</li>
-              <li>Conteúdo +18 trancado com o seu PIN</li>
-            </ul>
+          <div class="tab" data-pic="3">
+            <button class="th" type="button" aria-expanded="false"><span class="n">04</span><h3>Um perfil para cada pessoa</h3><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
+            <div class="tb"><div>
+              <p>Um perfil para cada pessoa da casa, cada um com a sua cor.</p>
+              <ul class="ticks">
+                <li>Perfil KIDS só com desenhos e filmes para crianças</li>
+                <li>Qualquer perfil pode ter senha</li>
+                <li>Conteúdo +18 trancado com o seu PIN</li>
+              </ul>
+              <img class="mini" src="img/app-perfis.jpg" alt="Tela de perfis do AtivaPlays com perfil infantil" width="1920" height="1080" loading="lazy">
+            </div></div>
           </div>
-        </article>
+        </div>
+        <div class="view" aria-hidden="true">
+          <div class="screen">
+            <div class="pics">
+              <img class="on" src="img/app-live.jpg" alt="" width="1920" height="1080" loading="lazy">
+              <img src="img/app-movies.jpg" alt="" width="1920" height="1080" loading="lazy">
+              <img src="img/app-serie.jpg" alt="" width="1920" height="1080" loading="lazy">
+              <img src="img/app-perfis.jpg" alt="" width="1920" height="1080" loading="lazy">
+            </div>
+            <div class="cap"><span id="cap">TV ao vivo</span><span>Tela real do app</span></div>
+          </div>
+        </div>
       </div>
 
-      <div class="perks">
-        <div class="perk rv">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg></div>
+      <div class="bento">
+        <div class="card perk rv">
+          <div class="ph"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg></div><span class="n">/01</span></div>
           <h3>Abre na hora</h3>
           <p>O app guarda suas pastas na TV e abre direto no Início, sem esperar. Leve até em TV mais simples, sem travar.</p>
         </div>
-        <div class="perk rv">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div>
-          <h3>Todas as telas</h3>
-          <p>Android TV, Google TV, Fire TV, TV Box, Samsung, LG, celular, tablet e Windows. O mesmo visual em todos.</p>
+        <div class="card perk wide rv">
+          <div>
+            <div class="ph"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h6"/></svg></div><span class="n">/02</span></div>
+            <h3>Qualidade dentro do canal</h3>
+            <p>Canais repetidos viram um só. A qualidade você escolhe no próprio player, como no YouTube.</p>
+          </div>
+          <div class="qbig" aria-hidden="true"><div>SD</div><div>HD</div><div class="on">FHD</div><div>H265</div><div>4K</div></div>
         </div>
-        <div class="perk rv">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h6"/></svg></div>
-          <h3>Qualidade dentro do canal</h3>
-          <p>Canais repetidos viram um só. A qualidade você escolhe no próprio player, como no YouTube.</p>
-          <div class="q" aria-hidden="true"><span>SD</span><span>HD</span><span class="on">FHD</span><span>H265</span><span>4K</span></div>
+        <div class="card perk wide rv">
+          <div>
+            <div class="ph"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div><span class="n">/03</span></div>
+            <h3>Todas as telas</h3>
+            <p>O mesmo visual em todos os aparelhos.</p>
+          </div>
+          <div class="devs"><span>Android TV</span><span>Google TV</span><span>Fire TV</span><span>TV Box</span><span>Samsung</span><span>LG</span><span>Celular</span><span>Tablet</span><span>Windows</span></div>
         </div>
-        <div class="perk rv">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+        <div class="card perk rv">
+          <div class="ph"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg></div><span class="n">/04</span></div>
           <h3>Player completo</h3>
           <p>Idioma do áudio, legendas, formato da tela e velocidade. Tela de pausa e "termina às".</p>
         </div>
-        <div class="perk rv">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg></div>
+        <div class="card perk rv">
+          <div class="ph"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg></div><span class="n">/05</span></div>
           <h3>Suporte no WhatsApp</h3>
           <p>Ativação, recarga e problemas: tudo num número só, com gente de verdade respondendo.</p>
         </div>
-        <div class="perk rv">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
+        <div class="card perk span2 rv">
+          <div class="ph"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><span class="n">/06</span></div>
           <h3>Sempre atualizado</h3>
           <p>Quando sai versão nova, o app avisa na tela e atualiza com um botão no Android e no PC. Na TV, as novidades chegam pelo seu revendedor.</p>
         </div>
@@ -398,76 +601,92 @@ footer .fine { border-top: 1px solid var(--line); padding-block: 1.25rem; color:
     </div>
   </section>
 
-  <section class="block band" id="baixar">
+  <section class="sec" id="baixar">
     <div class="wrap">
-      <div class="head mid rv">
-        <p class="eyebrow">Baixar</p>
-        <h2>Escolha o seu aparelho</h2>
-        <p class="lead">Instale, abra e anote os códigos que aparecem na tela. Depois é só ativar.</p>
-        <p class="ver"><i></i>Versão atual: 3.9.4 (dezembro de 2026)</p>
+      <div class="sec-head rv">
+        <div>
+          <p class="eyebrow"><b>02</b><i></i>Baixar</p>
+          <h2 class="display">Escolha o seu <span class="grad">aparelho</span></h2>
+        </div>
+        <div class="side">
+          <p class="lead">Instale, abra e anote os códigos que aparecem na tela. Depois é só ativar.</p>
+          <span class="tag ver"><i class="live"></i>Versão atual: 3.9.4 (dezembro de 2026)</span>
+        </div>
       </div>
-      <div class="devices">
-        <article class="dev rv">
-          <div class="top"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg></span><span class="tag">Download direto</span></div>
+      <div class="downloads">
+        <article class="card dev main rv">
+          <div class="dt"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg></span><span class="k">Download direto</span></div>
           <h3>Android TV, Google TV e TV Box</h3>
           <p>TCL, Philips, Sony, Xiaomi Mi Box, TV Box e Fire TV. Instale o app <b>Downloader</b> na loja da TV e digite:</p>
           <div class="go"><div class="code"><span id="c-tv">is.gd/ativaplays</span><button type="button" data-copy="c-tv">Copiar</button></div></div>
         </article>
-        <article class="dev rv">
-          <div class="top"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span class="tag">Download direto</span></div>
+        <article class="card dev main rv">
+          <div class="dt"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span class="k">Download direto</span></div>
           <h3>Celular e tablet Android</h3>
           <p>Baixe o arquivo e toque nele para instalar. Se o Android pedir, permita "instalar apps desconhecidos".</p>
-          <div class="go"><a class="btn hot" href="https://bertolinonicollas09-sketch.github.io/ativaplays-painel/tv.apk">Baixar para Android</a></div>
+          <div class="go"><a class="btn hot" href="https://bertolinonicollas09-sketch.github.io/ativaplays-painel/tv.apk">Baixar para Android <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v12M6 11l6 6 6-6"/></svg></span></a></div>
         </article>
-        <article class="dev rv">
-          <div class="top"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M2 20h20"/></svg></span><span class="tag">Download direto</span></div>
+        <article class="card dev main rv">
+          <div class="dt"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M2 20h20"/></svg></span><span class="k">Download direto</span></div>
           <h3>Computador Windows</h3>
           <p>Baixe o instalador, abra e pronto: o AtivaPlays fica com atalho na área de trabalho e no menu Iniciar.</p>
-          <div class="go"><a class="btn hot" href="https://bertolinonicollas09-sketch.github.io/ativaplays-painel/pc.exe">Baixar para Windows</a></div>
+          <div class="go"><a class="btn hot" href="https://bertolinonicollas09-sketch.github.io/ativaplays-painel/pc.exe">Baixar para Windows <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v12M6 11l6 6 6-6"/></svg></span></a></div>
         </article>
-        <article class="dev rv">
-          <div class="top"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></svg></span><span class="tag help">Com o suporte</span></div>
+        <article class="card dev rv">
+          <div class="dt"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></svg></span><span class="k help">Com o suporte</span></div>
           <h3>Smart TV Samsung</h3>
           <p>Modelos de 2018 em diante (Tizen). A instalação é feita junto com o nosso suporte, sem custo extra.</p>
-          <div class="go"><a class="btn" href="https://wa.me/5511985108317?text=Ol%C3%A1!%20Quero%20instalar%20o%20AtivaPlays%20na%20minha%20TV%20Samsung." target="_blank" rel="noopener">Pedir instalação</a></div>
+          <div class="go"><a class="btn" href="https://wa.me/5511985108317?text=Ol%C3%A1!%20Quero%20instalar%20o%20AtivaPlays%20na%20minha%20TV%20Samsung." target="_blank" rel="noopener">Pedir instalação <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
         </article>
-        <article class="dev rv">
-          <div class="top"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></svg></span><span class="tag help">Com o suporte</span></div>
+        <article class="card dev rv">
+          <div class="dt"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></svg></span><span class="k help">Com o suporte</span></div>
           <h3>Smart TV LG</h3>
           <p>TVs e monitores LG com webOS. A instalação é feita junto com o nosso suporte.</p>
-          <div class="go"><a class="btn" href="https://wa.me/5511985108317?text=Ol%C3%A1!%20Quero%20instalar%20o%20AtivaPlays%20na%20minha%20TV%20LG." target="_blank" rel="noopener">Pedir instalação</a></div>
+          <div class="go"><a class="btn" href="https://wa.me/5511985108317?text=Ol%C3%A1!%20Quero%20instalar%20o%20AtivaPlays%20na%20minha%20TV%20LG." target="_blank" rel="noopener">Pedir instalação <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
         </article>
-        <article class="dev rv">
-          <div class="top"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="tag">Guia</span></div>
+        <article class="card dev rv">
+          <div class="dt"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="k help">Guia</span></div>
           <h3>Passo a passo completo</h3>
           <p>A explicação de cada aparelho, do zero até a primeira imagem na tela.</p>
-          <div class="go"><a class="btn" href="https://bertolinonicollas09-sketch.github.io/ativaplays-painel/instalar/">Abrir o guia</a></div>
+          <div class="go"><a class="btn" href="https://bertolinonicollas09-sketch.github.io/ativaplays-painel/instalar/">Abrir o guia <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="block" id="ativar">
+  <section class="sec" id="ativar">
     <div class="wrap">
-      <div class="head mid rv">
-        <p class="eyebrow">Como ativar</p>
-        <h2>Da instalação ao primeiro canal</h2>
+      <div class="sec-head rv">
+        <div>
+          <p class="eyebrow"><b>03</b><i></i>Como ativar</p>
+          <h2 class="display">Da instalação ao <span class="grad">primeiro canal</span></h2>
+        </div>
+        <p class="lead">Quatro passos, poucos minutos. Seu revendedor faz a parte dele pelo painel e a TV já abre com tudo pronto.</p>
       </div>
-      <ol class="steps rv">
-        <li>
+      <div class="rail rv" aria-hidden="true"></div>
+      <ol class="steps">
+        <li class="card rv">
+          <span class="sn"><i class="dot"></i>Passo 01</span>
+          <span class="big" aria-hidden="true">01</span>
           <h3>Instale</h3>
           <p>Baixe o AtivaPlays para o seu aparelho, na seção acima.</p>
         </li>
-        <li>
+        <li class="card rv">
+          <span class="sn"><i class="dot"></i>Passo 02</span>
+          <span class="big" aria-hidden="true">02</span>
           <h3>Anote os códigos</h3>
           <p>Ao abrir, o app mostra o MAC e a chave do aparelho.</p>
-          <div class="mac" aria-label="Exemplo de códigos"><small>MAC ADDRESS (exemplo)</small>A4:5E:60:C8:1F:2B<small style="margin-top:.35rem">DEVICE KEY (exemplo)</small>7F3A-9C21-B4E8</div>
+          <div class="mac" aria-label="Exemplo de códigos"><small>MAC ADDRESS (exemplo)</small><span>A4:5E:60:C8:1F:2B</span><small>DEVICE KEY (exemplo)</small><span>7F3A-9C21-B4E8</span></div>
         </li>
-        <li>
+        <li class="card rv">
+          <span class="sn"><i class="dot"></i>Passo 03</span>
+          <span class="big" aria-hidden="true">03</span>
           <h3>Envie ao revendedor</h3>
           <p>Mande uma foto da tela pelo WhatsApp. Ele ativa o plano e cadastra a sua lista.</p>
         </li>
-        <li>
+        <li class="card rv">
+          <span class="sn"><i class="dot"></i>Passo 04</span>
+          <span class="big" aria-hidden="true">04</span>
           <h3>Assista</h3>
           <p>Aperte "Já ativei, continuar". Os canais, filmes e séries aparecem na hora.</p>
         </li>
@@ -475,35 +694,49 @@ footer .fine { border-top: 1px solid var(--line); padding-block: 1.25rem; color:
     </div>
   </section>
 
-  <section class="block" style="padding-top:0">
+  <section class="sec">
     <div class="wrap duo">
-      <div class="card warm rv" id="revenda">
-        <p class="eyebrow">Seja revendedor</p>
-        <h2>Venda ativações com o seu próprio painel</h2>
+      <div class="card sell rv" id="revenda">
+        <p class="eyebrow"><b>04</b><i></i>Seja revendedor</p>
+        <h2 class="display">Venda ativações com o seu <span class="grad">próprio painel</span></h2>
         <ul class="ticks">
           <li>Ative clientes por 1, 3, 6 ou 12 meses</li>
           <li>Cadastre a lista do cliente, com DNS reserva</li>
           <li>Teste grátis antes de cobrar</li>
           <li>Painel que funciona no celular</li>
         </ul>
-        <div class="row">
-          <a class="btn hot" href="https://wa.me/5511985108317?text=Ol%C3%A1!%20Quero%20ser%20revendedor%20AtivaPlays." target="_blank" rel="noopener">Quero revender</a>
+        <div class="actions">
+          <a class="btn hot" href="https://wa.me/5511985108317?text=Ol%C3%A1!%20Quero%20ser%20revendedor%20AtivaPlays." target="_blank" rel="noopener">Quero revender <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
           <a class="btn" href="https://bertolinonicollas09-sketch.github.io/ativaplays-painel/">Entrar no painel</a>
         </div>
       </div>
-      <div class="card rv" id="suporte">
-        <p class="eyebrow">Suporte</p>
-        <h2>Fale com a gente</h2>
+      <div class="card help rv" id="suporte">
+        <p class="eyebrow"><b>05</b><i></i>Suporte</p>
+        <h2 class="display">Fale com <span class="grad">a gente</span></h2>
         <div class="support">
-          <img src="img/qr-whatsapp.png" alt="QR Code do WhatsApp do suporte AtivaPlays" width="136" height="136">
+          <div class="qr"><img src="img/qr-whatsapp.png" alt="QR Code do WhatsApp do suporte AtivaPlays" width="136" height="136"></div>
           <div>
             <p class="phone">+55 11 98510-8317</p>
             <p>WhatsApp para ativação, recarga de créditos e qualquer problema no app.</p>
           </div>
         </div>
-        <div class="row">
+        <div class="actions">
           <a class="btn hot" href="https://wa.me/5511985108317" target="_blank" rel="noopener">Chamar no WhatsApp</a>
           <button class="btn" type="button" data-copy-text="+55 11 98510-8317">Copiar número</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="card cta rv">
+        <p class="eyebrow"><b>06</b><i></i>Pronto?</p>
+        <h2 class="display">Ligue a TV. <br><span class="grad">Aperte o play.</span></h2>
+        <p class="lead">Baixe o AtivaPlays, mande os códigos para o seu revendedor e comece a assistir hoje.</p>
+        <div class="actions">
+          <a class="btn hot" href="#baixar">Baixar o app <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="btn" href="https://wa.me/5511985108317" target="_blank" rel="noopener">Falar no WhatsApp</a>
         </div>
       </div>
     </div>
@@ -513,7 +746,7 @@ footer .fine { border-top: 1px solid var(--line); padding-block: 1.25rem; color:
 <footer>
   <div class="wrap cols">
     <div class="about">
-      <a class="brand" href="#inicio"><img src="img/mascot.svg" alt=""><span>Ativa<b>Plays</b></span></a>
+      <a class="brand" href="#inicio" aria-label="AtivaPlays, início"><span class="logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span><span>ativa<b>plays</b></span></a>
       <p>Reprodutor de listas para TV, celular e PC. O app não traz canais nem filmes: ele toca a lista cadastrada para o seu aparelho.</p>
     </div>
     <nav aria-label="O aplicativo">
@@ -534,6 +767,7 @@ footer .fine { border-top: 1px solid var(--line); padding-block: 1.25rem; color:
       </ul>
     </nav>
   </div>
+  <div class="wrap"><p class="word" aria-hidden="true">ativaplays</p></div>
   <div class="wrap fine">
     <span>© 2026 AtivaPlays</span>
     <span>Versão 3.9.4</span>
@@ -570,12 +804,31 @@ footer .fine { border-top: 1px solid var(--line); padding-block: 1.25rem; color:
 
   /* modo claro / escuro: o botão troca e guarda a escolha */
   var root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
-  function paint() { if (meta) { meta.setAttribute('content', root.getAttribute('data-theme') === 'light' ? '#F6F7FA' : '#0B0C10'); } }
+  function paint() { if (meta) { meta.setAttribute('content', root.getAttribute('data-theme') === 'light' ? '#F6F4FC' : '#07060C'); } }
   paint();
   document.getElementById('tema').addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     root.setAttribute('data-theme', next); paint();
     try { localStorage.setItem('ativa.theme', next); } catch (e) { /* sem storage: vale só nesta visita */ }
+  });
+
+  /* menu do celular */
+  var nav = document.getElementById('nav'), menu = document.getElementById('menu');
+  function setMenu(open) { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open ? 'true' : 'false'); menu.setAttribute('aria-label', open ? 'Fechar o menu' : 'Abrir o menu'); }
+  menu.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+  document.getElementById('drawer').addEventListener('click', function (e) { if (e.target.closest('a')) { setMenu(false); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setMenu(false); } });
+
+  /* recursos: cada aba mostra a sua tela */
+  var tabs = document.querySelectorAll('.tab'), pics = document.querySelectorAll('.view .pics img'), cap = document.getElementById('cap');
+  var NOMES = ['TV ao vivo', 'Filmes', 'Séries', 'Perfis'];
+  tabs.forEach(function (tb) {
+    tb.querySelector('.th').addEventListener('click', function () {
+      var i = +tb.getAttribute('data-pic');
+      tabs.forEach(function (o) { o.classList.toggle('on', o === tb); o.querySelector('.th').setAttribute('aria-expanded', o === tb ? 'true' : 'false'); });
+      pics.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+      if (cap) { cap.textContent = NOMES[i]; }
+    });
   });
 
   /* blocos aparecem suavemente ao rolar */
